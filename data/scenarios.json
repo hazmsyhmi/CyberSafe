@@ -1,0 +1,291 @@
+
+[
+  {
+    "id": "S001",
+    "category": "Account Alerts",
+    "title": "Unusual Banking Activity",
+    "context": "A message claims that unusual activity has been detected in your bank account.",
+    "sender": "Bank Security",
+    "subject": "Urgent Account Verification",
+    "message": "Dear Customer, unusual activity has been detected in your account. Your account will be suspended today. Click the link below and enter your banking details to restore access.",
+    "correctClass": "Suspicious",
+    "cues": [
+      {"id": "A", "text": "Creates urgency or threatens account suspension"},
+      {"id": "B", "text": "Requests sensitive banking information"},
+      {"id": "C", "text": "Contains an unverified link"},
+      {"id": "D", "text": "Uses a personal greeting"}
+    ],
+    "correctCues": ["A", "B", "C"],
+    "actions": [
+      {"id": "A1", "text": "Click the link and verify the account"},
+      {"id": "A2", "text": "Contact the bank using its official number"},
+      {"id": "A3", "text": "Reply with your banking password"}
+    ],
+    "correctAction": "A2",
+    "explanation": "Banks should not ask customers to reveal their passwords through suspicious links. Contact the bank through its official website or telephone number."
+  },
+  {
+    "id": "S002",
+    "category": "Account Alerts",
+    "title": "Password Reset Request",
+    "context": "You receive an unexpected password reset notification.",
+    "sender": "Account Support",
+    "subject": "Password Reset Required",
+    "message": "Your password reset request has been received. If you did not request this change, visit our official application or website and check your account security settings.",
+    "correctClass": "Routine",
+    "cues": [
+      {"id": "A", "text": "Requests an immediate payment"},
+      {"id": "B", "text": "Threatens to close the account"},
+      {"id": "C", "text": "Contains an unverified payment link"},
+      {"id": "D", "text": "Provides a safe way to check account security"}
+    ],
+    "correctCues": [],
+    "actions": [
+      {"id": "A1", "text": "Ignore the notification and share your password"},
+      {"id": "A2", "text": "Click any link in the message"},
+      {"id": "A3", "text": "Open the official website and check your account"}
+    ],
+    "correctAction": "A3",
+    "explanation": "This is a routine security notification because it directs users to check their account through the official website. Users should still verify unexpected notifications independently."
+  },
+  {
+    "id": "S003",
+    "category": "Account Alerts",
+    "title": "Account Security Reward",
+    "context": "A message promises a reward for confirming your banking information.",
+    "sender": "Bank Reward Centre",
+    "subject": "Congratulations! Claim Your Reward",
+    "message": "Congratulations! You have been selected to receive a RM500 reward. Submit your account number, password and personal information through this link within 30 minutes.",
+    "correctClass": "Suspicious",
+    "cues": [
+      {"id": "A", "text": "Promises an unexpected financial reward"},
+      {"id": "B", "text": "Requests sensitive personal information"},
+      {"id": "C", "text": "Creates a short deadline"},
+      {"id": "D", "text": "Provides an official branch address"}
+    ],
+    "correctCues": ["A", "B", "C"],
+    "actions": [
+      {"id": "A1", "text": "Submit the information immediately"},
+      {"id": "A2", "text": "Share the message with friends"},
+      {"id": "A3", "text": "Verify the reward through official bank channels"}
+    ],
+    "correctAction": "A3",
+    "explanation": "Unexpected rewards, requests for sensitive information and short deadlines are common warning signs. Verify promotions directly with the bank."
+  },
+  {
+    "id": "S004",
+    "category": "Parcel Messages",
+    "title": "Unpaid Delivery Fee",
+    "context": "You receive a text message about a parcel delivery.",
+    "sender": "Delivery Service",
+    "subject": "Parcel Delivery Problem",
+    "message": "Your parcel is currently on hold because of an unpaid delivery fee of RM2. Please make payment through this link within 12 hours to avoid cancellation.",
+    "correctClass": "Suspicious",
+    "cues": [
+      {"id": "A", "text": "Requests an unexpected additional payment"},
+      {"id": "B", "text": "Uses a suspicious payment link"},
+      {"id": "C", "text": "Creates urgency with a deadline"},
+      {"id": "D", "text": "Provides a verified tracking reference"}
+    ],
+    "correctCues": ["A", "B", "C"],
+    "actions": [
+      {"id": "A1", "text": "Pay using the message link"},
+      {"id": "A2", "text": "Check the delivery through the official courier website"},
+      {"id": "A3", "text": "Send your bank password to the sender"}
+    ],
+    "correctAction": "A2",
+    "explanation": "Unexpected delivery fees and suspicious payment links may be used to steal financial information. Verify parcel details using the official courier service."
+  },
+  {
+    "id": "S005",
+    "category": "Parcel Messages",
+    "title": "Successful Parcel Delivery",
+    "context": "A courier notification informs you about a successful delivery.",
+    "sender": "Courier Notification",
+    "subject": "Your Parcel Has Been Delivered",
+    "message": "Your parcel has been successfully delivered to your registered delivery address. You may check your order history through the official courier application.",
+    "correctClass": "Routine",
+    "cues": [
+      {"id": "A", "text": "Demands immediate payment"},
+      {"id": "B", "text": "Requests banking passwords"},
+      {"id": "C", "text": "Threatens account suspension"},
+      {"id": "D", "text": "Provides normal delivery information"}
+    ],
+    "correctCues": [],
+    "actions": [
+      {"id": "A1", "text": "Check the order through the official application"},
+      {"id": "A2", "text": "Pay an unexpected fee"},
+      {"id": "A3", "text": "Share your banking details"}
+    ],
+    "correctAction": "A1",
+    "explanation": "This is a routine delivery notification. It provides normal delivery information without demanding payment or sensitive personal information."
+  },
+  {
+    "id": "S006",
+    "category": "Parcel Messages",
+    "title": "Wrong Delivery Address",
+    "context": "A message claims your parcel cannot be delivered.",
+    "sender": "Parcel Support Team",
+    "subject": "Address Confirmation Required",
+    "message": "We cannot deliver your parcel because your address is incomplete. Click this link immediately and enter your full name, identification number and bank details to arrange a new delivery.",
+    "correctClass": "Suspicious",
+    "cues": [
+      {"id": "A", "text": "Requests sensitive personal information"},
+      {"id": "B", "text": "Requests unnecessary banking details"},
+      {"id": "C", "text": "Contains an unverified link"},
+      {"id": "D", "text": "Provides a normal delivery update"}
+    ],
+    "correctCues": ["A", "B", "C"],
+    "actions": [
+      {"id": "A1", "text": "Enter all requested information"},
+      {"id": "A2", "text": "Ignore all future delivery updates"},
+      {"id": "A3", "text": "Verify the parcel using the official courier service"}
+    ],
+    "correctAction": "A3",
+    "explanation": "A courier should not need your banking password or unnecessary sensitive information to arrange delivery. Verify the parcel directly with the courier."
+  },
+  {
+    "id": "S007",
+    "category": "Job Offers",
+    "title": "Easy Money Part-Time Job",
+    "context": "A stranger sends you an attractive part-time job offer.",
+    "sender": "Online Recruitment Team",
+    "subject": "Earn RM500 Daily",
+    "message": "Congratulations! You are selected for an easy online job. Earn RM500 every day by completing simple tasks. Pay a registration fee of RM100 first to activate your account.",
+    "correctClass": "Suspicious",
+    "cues": [
+      {"id": "A", "text": "Promises unusually high earnings"},
+      {"id": "B", "text": "Requires an upfront registration payment"},
+      {"id": "C", "text": "Provides no clear company information"},
+      {"id": "D", "text": "Includes a formal interview schedule"}
+    ],
+    "correctCues": ["A", "B", "C"],
+    "actions": [
+      {"id": "A1", "text": "Pay the registration fee"},
+      {"id": "A2", "text": "Verify the company and job offer independently"},
+      {"id": "A3", "text": "Provide your online banking password"}
+    ],
+    "correctAction": "A2",
+    "explanation": "Unusually high earnings and upfront job registration fees are warning signs. Research the employer and verify the job before sharing information or making payments."
+  },
+  {
+    "id": "S008",
+    "category": "Job Offers",
+    "title": "Official Interview Invitation",
+    "context": "You receive an interview invitation after submitting a job application.",
+    "sender": "Human Resources Department",
+    "subject": "Interview Invitation",
+    "message": "Thank you for applying for our administrative assistant position. We would like to invite you to an interview next Monday at 10 AM. Please confirm your attendance through the company's official recruitment contact.",
+    "correctClass": "Routine",
+    "cues": [
+      {"id": "A", "text": "Requests an upfront payment"},
+      {"id": "B", "text": "Promises guaranteed high returns"},
+      {"id": "C", "text": "Requests your banking password"},
+      {"id": "D", "text": "Provides normal interview information"}
+    ],
+    "correctCues": [],
+    "actions": [
+      {"id": "A1", "text": "Pay an interview processing fee"},
+      {"id": "A2", "text": "Share your online banking password"},
+      {"id": "A3", "text": "Confirm through the official company contact"}
+    ],
+    "correctAction": "A3",
+    "explanation": "This is a normal interview invitation with a position and interview schedule. Confirm the invitation through the company's official contact details."
+  },
+  {
+    "id": "S009",
+    "category": "Job Offers",
+    "title": "Work From Home Investment Job",
+    "context": "A recruiter offers a work-from-home job with guaranteed returns.",
+    "sender": "International Job Recruiter",
+    "subject": "Guaranteed Daily Income",
+    "message": "We offer a work-from-home opportunity with guaranteed daily profits. Transfer RM300 into our company account to unlock your job position. No interview or experience is required.",
+    "correctClass": "Suspicious",
+    "cues": [
+      {"id": "A", "text": "Promises guaranteed profits"},
+      {"id": "B", "text": "Requires an upfront transfer"},
+      {"id": "C", "text": "Does not require a proper recruitment process"},
+      {"id": "D", "text": "Provides a verified employment contract"}
+    ],
+    "correctCues": ["A", "B", "C"],
+    "actions": [
+      {"id": "A1", "text": "Transfer the money immediately"},
+      {"id": "A2", "text": "Verify the employer and report suspicious activity"},
+      {"id": "A3", "text": "Provide your banking details"}
+    ],
+    "correctAction": "A2",
+    "explanation": "Legitimate employment should not require workers to transfer money to secure a position. Guaranteed profits and missing recruitment procedures are warning signs."
+  },
+  {
+    "id": "S010",
+    "category": "Campus Notices",
+    "title": "University Fee Reminder",
+    "context": "You receive a university fee reminder.",
+    "sender": "University Finance Office",
+    "subject": "Semester Fee Reminder",
+    "message": "Dear Student, this is a reminder that your semester fee payment is due next Friday. Please check your student portal for the payment amount and official payment instructions.",
+    "correctClass": "Routine",
+    "cues": [
+      {"id": "A", "text": "Requests your banking password"},
+      {"id": "B", "text": "Uses a suspicious external payment link"},
+      {"id": "C", "text": "Threatens immediate account closure"},
+      {"id": "D", "text": "Directs students to the official student portal"}
+    ],
+    "correctCues": [],
+    "actions": [
+      {"id": "A1", "text": "Check the official student portal"},
+      {"id": "A2", "text": "Send your password to the sender"},
+      {"id": "A3", "text": "Transfer money to an unknown account"}
+    ],
+    "correctAction": "A1",
+    "explanation": "This is a normal fee reminder because it directs students to the official student portal. Always verify payment details through university channels."
+  },
+  {
+    "id": "S011",
+    "category": "Campus Notices",
+    "title": "Fake Scholarship Award",
+    "context": "A message claims that you have won a university scholarship.",
+    "sender": "Student Scholarship Office",
+    "subject": "Scholarship Award Notification",
+    "message": "You have been selected for a RM5,000 scholarship. To receive your award, pay a RM150 processing fee and submit your identification and bank information through this link within 24 hours.",
+    "correctClass": "Suspicious",
+    "cues": [
+      {"id": "A", "text": "Promises an unexpected scholarship award"},
+      {"id": "B", "text": "Requests a processing fee"},
+      {"id": "C", "text": "Requests sensitive personal information"},
+      {"id": "D", "text": "Provides an official scholarship application reference"}
+    ],
+    "correctCues": ["A", "B", "C"],
+    "actions": [
+      {"id": "A1", "text": "Pay the processing fee"},
+      {"id": "A2", "text": "Verify the scholarship with the university"},
+      {"id": "A3", "text": "Share your bank account password"}
+    ],
+    "correctAction": "A2",
+    "explanation": "Unexpected scholarship awards that require upfront fees and sensitive information may be fraudulent. Contact the university's official scholarship office."
+  },
+  {
+    "id": "S012",
+    "category": "Campus Notices",
+    "title": "Library Operating Hours",
+    "context": "The university library sends an announcement about its opening hours.",
+    "sender": "University Library",
+    "subject": "Library Operating Hours Update",
+    "message": "Dear Students, please be informed that the university library will operate from 8 AM to 8 PM during the examination period. For further information, please refer to the official university website.",
+    "correctClass": "Routine",
+    "cues": [
+      {"id": "A", "text": "Demands an immediate payment"},
+      {"id": "B", "text": "Requests sensitive banking information"},
+      {"id": "C", "text": "Threatens account suspension"},
+      {"id": "D", "text": "Provides a normal university announcement"}
+    ],
+    "correctCues": [],
+    "actions": [
+      {"id": "A1", "text": "Check the official university website"},
+      {"id": "A2", "text": "Send your banking password"},
+      {"id": "A3", "text": "Pay an unexpected processing fee"}
+    ],
+    "correctAction": "A1",
+    "explanation": "This is a routine university announcement providing normal library operating information without asking for money or sensitive information."
+  }
+]
