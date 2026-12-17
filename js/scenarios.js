@@ -1,4 +1,3 @@
-
 let scenarios = [];
 
 const storageKey = "cybersafe_data";
