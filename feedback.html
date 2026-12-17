@@ -18,7 +18,7 @@
 
         <a class="navbar-brand" href="index.html">🛡 CyberSafe</a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -27,8 +27,9 @@
                 <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                 <li class="nav-item"><a class="nav-link" href="scenario-library.html">Scenarios</a></li>
                 <li class="nav-item"><a class="nav-link" href="progress.html">My Progress</a></li>
-                <li class="nav-item"><a class="nav-link" href="about.html">About & Help</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About &amp; Help</a></li>
             </ul>
+        <button id="themeButton" class="btn btn-outline-secondary btn-sm ms-lg-3" type="button">High contrast</button>
         </div>
 
     </div>
@@ -36,14 +37,79 @@
 
 <div class="container">
 
-    <h1 class="section-heading">Your Feedback</h1>
+    <a href="scenario-library.html" class="text-decoration-none">← Back to Scenario Library</a>
 
-    <p class="section-subtitle">
-        Review your answers and understand your results.
-    </p>
+    <h1 class="section-heading mt-3">Your Feedback</h1>
 
-    <div id="feedbackContent">
-        <p class="text-center p-5">Loading feedback...</p>
+    <p class="text-muted">See your score, compare your answers with the correct answers, and read the explanation.</p>
+
+    <div id="noResult" class="alert alert-warning" style="display:none;">
+        No submitted result found. <a href="scenario-library.html">Go to Scenario Library</a>
+    </div>
+
+    <div id="feedbackContent" style="display:none;">
+
+        <!-- Score -->
+        <div class="card border border-2 mb-4">
+            <div class="card-body text-center">
+                <h2 class="h4" id="title"></h2>
+                <p class="display-4 fw-bold mb-0"><span id="total"></span> / 10</p>
+                <p class="text-muted">Total Points</p>
+                <p class="fs-5 mb-0" id="message"></p>
+            </div>
+        </div>
+
+        <!-- Answers -->
+        <h2 class="h5">Your answers compared with the correct answers</h2>
+
+        <div class="table-responsive mb-4">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Question</th>
+                        <th>Your Answer</th>
+                        <th>Correct Answer</th>
+                        <th>Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Classification</strong></td>
+                        <td id="yourClass"></td>
+                        <td id="correctClass"></td>
+                        <td><span id="classMarks"></span> / 4<br><span id="classBadge"></span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Clues</strong></td>
+                        <td><ul class="mb-0 ps-3" id="yourCues"></ul></td>
+                        <td><ul class="mb-0 ps-3" id="correctCues"></ul></td>
+                        <td><span id="cueMarks"></span> / 4<br><span id="cueBadge"></span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Action</strong></td>
+                        <td id="yourAction"></td>
+                        <td id="correctAction"></td>
+                        <td><span id="actionMarks"></span> / 2<br><span id="actionBadge"></span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Explanation -->
+        <div class="card border border-2 mb-4">
+            <div class="card-body">
+                <h2 class="h5">Explanation</h2>
+                <p class="mb-0" id="explanation"></p>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex flex-wrap justify-content-between gap-2 mb-5">
+            <a href="scenario-library.html" class="btn btn-outline-secondary">Back to Library</a>
+            <a href="progress.html" class="btn btn-outline-primary">My Progress</a>
+            <a href="progress.html" class="btn btn-primary" id="nextButton">View Final Progress</a>
+        </div>
+
     </div>
 
 </div>

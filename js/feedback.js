@@ -1,233 +1,134 @@
-
 var scenarioID = window.location.search.split("=")[1];
-
 var feedbackContent = document.getElementById("feedbackContent");
+
+// Make a list of clue texts
+function getCueList(scenario, ids) {
+
+    var list = "";
+
+    for (var i = 0; i < scenario.cues.length; i++) {
+        if (ids.indexOf(scenario.cues[i].id) != -1) {
+            list += "<li>" + scenario.cues[i].text + "</li>";
+        }
+    }
+
+    if (list == "") {
+        list = "<li>No clues</li>";
+    }
+
+    return list;
+}
+
+// Find action text using the action id
+function getActionText(scenario, id) {
+
+    for (var i = 0; i < scenario.actions.length; i++) {
+        if (scenario.actions[i].id == id) {
+            return scenario.actions[i].text;
+        }
+    }
+
+    return "";
+}
+
+// Show Correct (green) or Incorrect (red)
+function showBadge(id, marks, fullMarks) {
+
+    var badge = document.getElementById(id);
+
+    if (marks == fullMarks) {
+        badge.className = "badge bg-success";
+        badge.textContent = "Correct";
+    }
+    else {
+        badge.className = "badge bg-danger";
+        badge.textContent = "Incorrect";
+    }
+}
+
+// Find the next scenario that is not submitted yet
+function getNextID() {
+
+    var currentIndex = 0;
+
+    for (var i = 0; i < scenarios.length; i++) {
+        if (scenarios[i].id == scenarioID) {
+            currentIndex = i;
+        }
+    }
+
+    // after the current scenario
+    for (var j = currentIndex + 1; j < scenarios.length; j++) {
+        if (!appData.responses[scenarios[j].id]) {
+            return scenarios[j].id;
+        }
+    }
+
+    // from the beginning
+    for (var k = 0; k < currentIndex; k++) {
+        if (!appData.responses[scenarios[k].id]) {
+            return scenarios[k].id;
+        }
+    }
+
+    return "";
+}
 
 function displayFeedback() {
 
     getAppData();
 
     var scenario = getScenario(scenarioID);
-
     var response = appData.responses[scenarioID];
 
     if (scenario == null || !response) {
-
-        feedbackContent.innerHTML = `
-            <div class="alert alert-warning">
-                No submitted result found.
-                <a href="scenario-library.html">Go to Scenario Library</a>
-            </div>
-        `;
-
+        document.getElementById("noResult").style.display = "block";
         return;
     }
 
     var score = response.score;
 
-    var correctCueText = "";
+    // Score
+    document.getElementById("title").textContent = scenario.title;
+    document.getElementById("total").textContent = score.total;
 
-    var selectedCueText = "";
-
-    // Get correct clue descriptions
-    for (var i = 0; i < scenario.cues.length; i++) {
-
-        if (scenario.correctCues.indexOf(scenario.cues[i].id) != -1) {
-
-            correctCueText +=
-                "<li>" + scenario.cues[i].text + "</li>";
-        }
-    }
-
-    // Get student's selected clue descriptions
-    for (var j = 0; j < scenario.cues.length; j++) {
-
-        if (response.selectedCueIds.indexOf(scenario.cues[j].id) != -1) {
-
-            selectedCueText +=
-                "<li>" + scenario.cues[j].text + "</li>";
-        }
-    }
-
-    if (selectedCueText == "") {
-        selectedCueText = "<li>No clues selected</li>";
-    }
-
-    if (correctCueText == "") {
-        correctCueText = "<li>No suspicious clues expected</li>";
-    }
-
-    // Find correct action
-    var correctActionText = "";
-
-    var selectedActionText = "";
-
-    for (var k = 0; k < scenario.actions.length; k++) {
-
-        if (scenario.actions[k].id == scenario.correctAction) {
-            correctActionText = scenario.actions[k].text;
-        }
-
-        if (scenario.actions[k].id == response.actionId) {
-            selectedActionText = scenario.actions[k].text;
-        }
-    }
-
-    var classResult = "Incorrect";
-
-    if (score.classificationScore == 4) {
-        classResult = "Correct";
-    }
-
-    var cueResult = "Needs Improvement";
-
-    if (score.cueScore == 4) {
-        cueResult = "Correct";
-    }
-
-    var actionResult = "Incorrect";
-
-    if (score.actionScore == 2) {
-        actionResult = "Correct";
-    }
-
-    // Find next unanswered scenario
-    var nextID = "";
-
-    var currentIndex = -1;
-
-    for (var x = 0; x < scenarios.length; x++) {
-
-        if (scenarios[x].id == scenarioID) {
-            currentIndex = x;
-        }
-    }
-
-    for (var y = 1; y <= scenarios.length; y++) {
-
-        var nextIndex = (currentIndex + y) % scenarios.length;
-
-        if (!appData.responses[scenarios[nextIndex].id]) {
-
-            nextID = scenarios[nextIndex].id;
-            break;
-        }
-    }
-
-    var nextButton = "";
-
-    if (nextID != "") {
-
-        nextButton = `
-            <a href="scenario-analysis.html?id=${nextID}"
-               class="btn btn-primary">
-                Next Scenario →
-            </a>
-        `;
+    if (score.total >= 6) {
+        document.getElementById("message").textContent = "Good Effort!";
     }
     else {
-
-        nextButton = `
-            <a href="progress.html" class="btn btn-primary">
-                View Final Progress
-            </a>
-        `;
+        document.getElementById("message").textContent = "Keep Practising!";
     }
 
-    feedbackContent.innerHTML = `
+    // Question 1
+    document.getElementById("yourClass").textContent = response.classification;
+    document.getElementById("correctClass").textContent = scenario.correctClass;
+    document.getElementById("classMarks").textContent = score.classificationScore;
+    showBadge("classBadge", score.classificationScore, 4);
 
-        <div class="card p-4 mb-4 text-center">
+    // Question 2
+    document.getElementById("yourCues").innerHTML = getCueList(scenario, response.selectedCueIds);
+    document.getElementById("correctCues").innerHTML = getCueList(scenario, scenario.correctCues);
+    document.getElementById("cueMarks").textContent = score.cueScore;
+    showBadge("cueBadge", score.cueScore, 4);
 
-            <h3>${scenario.title}</h3>
+    // Question 3
+    document.getElementById("yourAction").textContent = getActionText(scenario, response.actionId);
+    document.getElementById("correctAction").textContent = getActionText(scenario, scenario.correctAction);
+    document.getElementById("actionMarks").textContent = score.actionScore;
+    showBadge("actionBadge", score.actionScore, 2);
 
-            <p class="text-muted">Your learning result</p>
+    // Explanation
+    document.getElementById("explanation").textContent = scenario.explanation;
 
-            <div class="score-circle my-4">
+    // Next button
+    var nextID = getNextID();
 
-                <strong>${score.total}/10</strong>
+    if (nextID != "") {
+        document.getElementById("nextButton").href = "scenario-analysis.html?id=" + nextID;
+        document.getElementById("nextButton").textContent = "Next Scenario →";
+    }
 
-                <small>Total Points</small>
-
-            </div>
-
-            <h4>${score.total >= 6 ? "Good Effort!" : "Keep Practising!"}</h4>
-
-            <p class="text-muted">
-                Review your answers below to improve your understanding.
-            </p>
-
-        </div>
-
-        <div class="card p-4 mb-4">
-
-            <h4>Question 1: Classification</h4>
-
-            <p><strong>Your Answer:</strong> ${response.classification}</p>
-
-            <p><strong>Correct Answer:</strong> ${scenario.correctClass}</p>
-
-            <p><strong>Marks:</strong> ${score.classificationScore}/4</p>
-
-            <span class="badge ${score.classificationScore == 4 ? "bg-success" : "bg-danger"}">
-                ${classResult}
-            </span>
-
-            <hr>
-
-            <h4>Question 2: Suspicious Clues</h4>
-
-            <p><strong>Your Selected Clues:</strong></p>
-
-            <ul>${selectedCueText}</ul>
-
-            <p><strong>Expected Clues:</strong></p>
-
-            <ul>${correctCueText}</ul>
-
-            <p><strong>Marks:</strong> ${score.cueScore}/4</p>
-
-            <span class="badge ${score.cueScore == 4 ? "bg-success" : "bg-danger"}">
-                ${cueResult}
-            </span>
-
-            <hr>
-
-            <h4>Question 3: Response Action</h4>
-
-            <p><strong>Your Answer:</strong> ${selectedActionText}</p>
-
-            <p><strong>Correct Answer:</strong> ${correctActionText}</p>
-
-            <p><strong>Marks:</strong> ${score.actionScore}/2</p>
-
-            <span class="badge ${score.actionScore == 2 ? "bg-success" : "bg-danger"}">
-                ${actionResult}
-            </span>
-
-        </div>
-
-        <div class="card p-4 mb-4">
-
-            <h4>Learning Explanation</h4>
-
-            <p>${scenario.explanation}</p>
-
-        </div>
-
-        <div class="d-flex flex-wrap justify-content-between gap-2 mb-5">
-
-            <a href="scenario-library.html" class="btn btn-outline-secondary">
-                Back to Library
-            </a>
-
-            <a href="progress.html" class="btn btn-outline-primary">
-                My Progress
-            </a>
-
-            ${nextButton}
-
-        </div>
-    `;
+    feedbackContent.style.display = "block";
 }
 
 loadScenarios(function() {

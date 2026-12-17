@@ -1,252 +1,125 @@
-
 var scenarioID = window.location.search.split("=")[1];
-
 var currentScenario;
-
 var scenarioContent = document.getElementById("scenarioContent");
 
-// Load selected scenario
+// Get the selected radio button value
+function getRadioValue(name) {
+
+    var inputs = document.getElementsByName(name);
+
+    for (var i = 0; i < inputs.length; i++) {
+        if (inputs[i].checked) {
+            return inputs[i].value;
+        }
+    }
+
+    return "";
+}
+
+// Get all selected clues
+function getSelectedCues() {
+
+    var inputs = document.getElementsByName("cues");
+    var selected = [];
+
+    for (var i = 0; i < inputs.length; i++) {
+        if (inputs[i].checked) {
+            selected.push(inputs[i].value);
+        }
+    }
+
+    return selected;
+}
+
+// Show the selected scenario
 function showScenario() {
 
     currentScenario = getScenario(scenarioID);
 
     if (currentScenario == null) {
-
-        scenarioContent.innerHTML = `
-            <div class="alert alert-danger">
-                Scenario not found.
-                <a href="scenario-library.html">Return to library</a>
-            </div>
-        `;
-
+        document.getElementById("notFound").style.display = "block";
         return;
     }
 
     getAppData();
 
-    // Prevent another submission
+    // Already submitted, go to feedback
     if (appData.responses[scenarioID]) {
-
-        window.location.href =
-            "feedback.html?id=" + scenarioID;
-
+        window.location.href = "feedback.html?id=" + scenarioID;
         return;
     }
 
-    var draft = appData.drafts[scenarioID];
+    // textContent shows the message as plain text
+    document.getElementById("category").textContent = currentScenario.category;
+    document.getElementById("title").textContent = currentScenario.title;
+    document.getElementById("context").textContent = currentScenario.context;
+    document.getElementById("sender").textContent = currentScenario.sender;
+    document.getElementById("subject").textContent = currentScenario.subject;
+    document.getElementById("message").textContent = currentScenario.message;
 
+    // Saved draft
     var classification = "";
     var actionID = "";
     var selectedCues = [];
 
-    if (draft) {
-        classification = draft.classification;
-        actionID = draft.actionID;
-        selectedCues = draft.selectedCues;
+    if (appData.drafts[scenarioID]) {
+        classification = appData.drafts[scenarioID].classification;
+        actionID = appData.drafts[scenarioID].actionID;
+        selectedCues = appData.drafts[scenarioID].selectedCues;
     }
 
-    var html = `
-        <div class="alert alert-info">
-            <strong>Fictional Training Scenario</strong>
-            <p class="mb-0">This message is created for educational purposes.</p>
-        </div>
+    if (classification == "Suspicious") {
+        document.getElementById("suspicious").checked = true;
+    }
 
-        <div class="card p-4 mb-4">
+    if (classification == "Routine") {
+        document.getElementById("routine").checked = true;
+    }
 
-            <span class="badge bg-primary mb-3">
-                ${currentScenario.category}
-            </span>
-
-            <h3>${currentScenario.title}</h3>
-
-            <p class="text-muted">${currentScenario.context}</p>
-
-            <hr>
-
-            <p><strong>Sender:</strong> ${currentScenario.sender}</p>
-
-            <p><strong>Subject:</strong> ${currentScenario.subject}</p>
-
-            <div class="message-box">
-                ${currentScenario.message}
-            </div>
-
-        </div>
-
-        <form id="answerForm">
-
-            <div class="card question-card">
-
-                <h5>Question 1: Classify this message</h5>
-
-                <p class="text-muted">Select one answer.</p>
-
-                <div class="form-check choice-option">
-                    <input class="form-check-input"
-                        type="radio"
-                        name="classification"
-                        id="suspicious"
-                        value="Suspicious"
-                        ${classification == "Suspicious" ? "checked" : ""}>
-
-                    <label class="form-check-label" for="suspicious">
-                        Suspicious
-                    </label>
-                </div>
-
-                <div class="form-check choice-option">
-                    <input class="form-check-input"
-                        type="radio"
-                        name="classification"
-                        id="routine"
-                        value="Routine"
-                        ${classification == "Routine" ? "checked" : ""}>
-
-                    <label class="form-check-label" for="routine">
-                        Routine
-                    </label>
-                </div>
-
-                <p id="classificationError" class="text-danger"></p>
-
-            </div>
-
-            <div class="card question-card">
-
-                <h5>Question 2: Identify the clues</h5>
-
-                <p class="text-muted">
-                    Select up to four clues. You may select zero clues.
-                </p>
-
-                <div id="cueOptions"></div>
-
-                <p id="cueError" class="text-danger"></p>
-
-            </div>
-
-            <div class="card question-card">
-
-                <h5>Question 3: What should you do?</h5>
-
-                <p class="text-muted">Select one response action.</p>
-
-                <div id="actionOptions"></div>
-
-                <p id="actionError" class="text-danger"></p>
-
-            </div>
-
-            <div class="alert alert-secondary">
-                Classification: 4 marks |
-                Clues: 4 marks |
-                Action: 2 marks |
-                Total: 10 marks
-            </div>
-
-            <div class="d-flex justify-content-between mb-5">
-
-                <a href="scenario-library.html" class="btn btn-outline-secondary">
-                    Cancel
-                </a>
-
-                <button type="submit" class="btn btn-primary btn-lg">
-                    Submit Answer
-                </button>
-
-            </div>
-
-        </form>
-    `;
-
-    scenarioContent.innerHTML = html;
-
-    // Display four cue options
+    // Clue options
     var cueHTML = "";
 
     for (var i = 0; i < currentScenario.cues.length; i++) {
 
         var cue = currentScenario.cues[i];
-
         var checked = "";
 
         if (selectedCues.indexOf(cue.id) != -1) {
             checked = "checked";
         }
 
-        cueHTML += `
-            <div class="form-check choice-option">
-
-                <input class="form-check-input"
-                    type="checkbox"
-                    name="cues"
-                    id="cue${cue.id}"
-                    value="${cue.id}"
-                    ${checked}>
-
-                <label class="form-check-label" for="cue${cue.id}">
-                    ${cue.text}
-                </label>
-
-            </div>
-        `;
+        cueHTML += '<div class="form-check choice-option ps-5">';
+        cueHTML += '<input class="form-check-input" type="checkbox" name="cues" id="cue' + cue.id + '" value="' + cue.id + '" ' + checked + '>';
+        cueHTML += '<label class="form-check-label" for="cue' + cue.id + '">' + cue.text + '</label>';
+        cueHTML += '</div>';
     }
 
     document.getElementById("cueOptions").innerHTML = cueHTML;
 
-    // Display three action options
+    // Action options
     var actionHTML = "";
 
     for (var j = 0; j < currentScenario.actions.length; j++) {
 
         var action = currentScenario.actions[j];
-
         var actionChecked = "";
 
         if (actionID == action.id) {
             actionChecked = "checked";
         }
 
-        actionHTML += `
-            <div class="form-check choice-option">
-
-                <input class="form-check-input"
-                    type="radio"
-                    name="action"
-                    id="action${action.id}"
-                    value="${action.id}"
-                    ${actionChecked}>
-
-                <label class="form-check-label" for="action${action.id}">
-                    ${action.text}
-                </label>
-
-            </div>
-        `;
+        actionHTML += '<div class="form-check choice-option ps-5">';
+        actionHTML += '<input class="form-check-input" type="radio" name="action" id="action' + action.id + '" value="' + action.id + '" ' + actionChecked + '>';
+        actionHTML += '<label class="form-check-label" for="action' + action.id + '">' + action.text + '</label>';
+        actionHTML += '</div>';
     }
 
     document.getElementById("actionOptions").innerHTML = actionHTML;
 
-    // Save draft when an answer changes
-    var form = document.getElementById("answerForm");
+    scenarioContent.style.display = "block";
 
-    form.addEventListener("change", function(event) {
-
-        var checkedCues = document.querySelectorAll(
-            'input[name="cues"]:checked'
-        );
-
-        if (checkedCues.length > 4) {
-
-            alert("You can only select four clues.");
-
-            event.target.checked = false;
-        }
-
-        saveDraft();
-    });
-
-    form.addEventListener("submit", submitAnswer);
+    document.getElementById("answerForm").onchange = saveDraft;
+    document.getElementById("answerForm").onsubmit = submitAnswer;
 }
 
 // Save draft answers
@@ -254,151 +127,66 @@ function saveDraft() {
 
     getAppData();
 
-    var classification = "";
-    var actionID = "";
-    var selectedCues = [];
-
-    var classInput = document.querySelector(
-        'input[name="classification"]:checked'
-    );
-
-    var actionInput = document.querySelector(
-        'input[name="action"]:checked'
-    );
-
-    if (classInput) {
-        classification = classInput.value;
-    }
-
-    if (actionInput) {
-        actionID = actionInput.value;
-    }
-
-    var checkedCues = document.querySelectorAll(
-        'input[name="cues"]:checked'
-    );
-
-    for (var i = 0; i < checkedCues.length; i++) {
-        selectedCues.push(checkedCues[i].value);
-    }
-
     appData.drafts[scenarioID] = {
-        classification: classification,
-        selectedCues: selectedCues,
-        actionID: actionID
+        classification: getRadioValue("classification"),
+        selectedCues: getSelectedCues(),
+        actionID: getRadioValue("action")
     };
 
     saveAppData();
 }
 
 // Submit answers
-function submitAnswer(event) {
-
-    event.preventDefault();
+function submitAnswer() {
 
     getAppData();
 
     if (appData.responses[scenarioID]) {
-
-        window.location.href =
-            "feedback.html?id=" + scenarioID;
-
-        return;
+        window.location.href = "feedback.html?id=" + scenarioID;
+        return false;
     }
 
-    var classification = "";
-
-    var actionID = "";
-
-    var selectedCues = [];
-
-    var classInput = document.querySelector(
-        'input[name="classification"]:checked'
-    );
-
-    var actionInput = document.querySelector(
-        'input[name="action"]:checked'
-    );
-
-    if (classInput) {
-        classification = classInput.value;
-    }
-
-    if (actionInput) {
-        actionID = actionInput.value;
-    }
-
-    var checkedCues = document.querySelectorAll(
-        'input[name="cues"]:checked'
-    );
-
-    for (var i = 0; i < checkedCues.length; i++) {
-        selectedCues.push(checkedCues[i].value);
-    }
-
+    var classification = getRadioValue("classification");
+    var actionID = getRadioValue("action");
+    var selectedCues = getSelectedCues();
     var valid = true;
 
     document.getElementById("classificationError").innerHTML = "";
     document.getElementById("actionError").innerHTML = "";
-    document.getElementById("cueError").innerHTML = "";
 
     if (classification == "") {
-
-        document.getElementById("classificationError").innerHTML =
-            "Please select Suspicious or Routine.";
-
+        document.getElementById("classificationError").innerHTML = "Please select Suspicious or Routine.";
         valid = false;
     }
 
     if (actionID == "") {
-
-        document.getElementById("actionError").innerHTML =
-            "Please select one response action.";
-
-        valid = false;
-    }
-
-    if (selectedCues.length > 4) {
-
-        document.getElementById("cueError").innerHTML =
-            "Maximum four clues allowed.";
-
+        document.getElementById("actionError").innerHTML = "Please select one response action.";
         valid = false;
     }
 
     if (valid == false) {
-        saveDraft();
-        return;
+        return false;
     }
 
-    // Calculate marks
-    var score = calculateScore(
-        currentScenario,
-        classification,
-        selectedCues,
-        actionID
-    );
+    var score = calculateScore(currentScenario, classification, selectedCues, actionID);
 
-    // Save submitted response
     appData.responses[scenarioID] = {
-
         scenarioId: scenarioID,
         classification: classification,
         selectedCueIds: selectedCues,
         actionId: actionID,
         status: "Submitted",
         submittedAt: new Date().toISOString(),
-
         score: score
     };
 
     delete appData.drafts[scenarioID];
 
     if (saveAppData()) {
-
-        window.location.href =
-            "feedback.html?id=" + scenarioID;
+        window.location.href = "feedback.html?id=" + scenarioID;
     }
+
+    return false;
 }
 
 // Start
