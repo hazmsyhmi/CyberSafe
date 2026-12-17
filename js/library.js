@@ -121,7 +121,7 @@ function displayScenarios() {
                         <p class="text-muted">${item.context}</p>
 
                         <p class="small">
-                            <strong>Sender:</strong> ${item.sender}
+                            <strong>Sender:</strong> ${item.senderLabel}
                         </p>
 
                         <a href="scenario-analysis.html?id=${item.id}"
