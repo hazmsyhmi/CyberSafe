@@ -154,7 +154,6 @@ function getSummary() {
 
     let completed = 0;
     let points = 0;
-    let maximum = 120;
 
     let categories = {
         "Account Alerts": {completed: 0, points: 0},
@@ -179,8 +178,13 @@ function getSummary() {
             categories[category].points += score;
         }
     }
+    let maximum = completed * 10;
 
-    const percentage = (points / maximum) * 100;
+    let percentage = 0;
+
+    if (maximum > 0) {
+        percentage = Math.round(points / maximum * 1000) / 10;
+    }
 
     return {
         completed: completed,
