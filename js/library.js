@@ -23,7 +23,7 @@ function displayScenarios() {
         var scenario = scenarios[i];
 
         var title = scenario.title.toLowerCase();
-        var message = scenario.message.toLowerCase();
+        var message = scenario.messageText.toLowerCase();
 
         var matchesSearch =
             title.indexOf(search) != -1 ||

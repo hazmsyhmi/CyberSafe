@@ -134,7 +134,7 @@ function calculateScore(scenario, classification, selectedCues, action) {
     }
 
     // Response action marks
-    if (action == scenario.correctAction) {
+    if (action == scenario.correctActionId) {
         actionScore = 2;
     }
 

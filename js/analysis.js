@@ -55,7 +55,7 @@ function showScenario() {
     document.getElementById("context").textContent = currentScenario.context;
     document.getElementById("sender").textContent = currentScenario.senderLabel;
     document.getElementById("subject").textContent = currentScenario.subject;
-    document.getElementById("message").textContent = currentScenario.messageTest;
+    document.getElementById("message").textContent = currentScenario.messageText;
 
     // Saved draft
     var classification = "";
