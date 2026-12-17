@@ -1,12 +1,12 @@
-var scenarioID = window.location.search.split("=")[1];
-var feedbackContent = document.getElementById("feedbackContent");
+let scenarioID = window.location.search.split("=")[1];
+let feedbackContent = document.getElementById("feedbackContent");
 
 // Make a list of clue texts
 function getCueList(scenario, ids) {
 
-    var list = "";
+    let list = "";
 
-    for (var i = 0; i < scenario.cues.length; i++) {
+    for (let i = 0; i < scenario.cues.length; i++) {
         if (ids.indexOf(scenario.cues[i].id) != -1) {
             list += "<li>" + scenario.cues[i].text + "</li>";
         }
@@ -22,7 +22,7 @@ function getCueList(scenario, ids) {
 // Find action text using the action id
 function getActionText(scenario, id) {
 
-    for (var i = 0; i < scenario.actions.length; i++) {
+    for (let i = 0; i < scenario.actions.length; i++) {
         if (scenario.actions[i].id == id) {
             return scenario.actions[i].text;
         }
@@ -34,7 +34,7 @@ function getActionText(scenario, id) {
 // Show Correct (green) or Incorrect (red)
 function showBadge(id, marks, fullMarks) {
 
-    var badge = document.getElementById(id);
+    let badge = document.getElementById(id);
 
     if (marks == fullMarks) {
         badge.className = "badge bg-success";
@@ -49,23 +49,23 @@ function showBadge(id, marks, fullMarks) {
 // Find the next scenario that is not submitted yet
 function getNextID() {
 
-    var currentIndex = 0;
+    let currentIndex = 0;
 
-    for (var i = 0; i < scenarios.length; i++) {
+    for (let i = 0; i < scenarios.length; i++) {
         if (scenarios[i].id == scenarioID) {
             currentIndex = i;
         }
     }
 
     // after the current scenario
-    for (var j = currentIndex + 1; j < scenarios.length; j++) {
+    for (let j = currentIndex + 1; j < scenarios.length; j++) {
         if (!appData.responses[scenarios[j].id]) {
             return scenarios[j].id;
         }
     }
 
     // from the beginning
-    for (var k = 0; k < currentIndex; k++) {
+    for (let k = 0; k < currentIndex; k++) {
         if (!appData.responses[scenarios[k].id]) {
             return scenarios[k].id;
         }
@@ -78,15 +78,15 @@ function displayFeedback() {
 
     getAppData();
 
-    var scenario = getScenario(scenarioID);
-    var response = appData.responses[scenarioID];
+    let scenario = getScenario(scenarioID);
+    let response = appData.responses[scenarioID];
 
     if (scenario == null || !response) {
         document.getElementById("noResult").style.display = "block";
         return;
     }
 
-    var score = response.score;
+    let score = response.score;
 
     // Score
     document.getElementById("title").textContent = scenario.title;
@@ -121,7 +121,7 @@ function displayFeedback() {
     document.getElementById("explanation").textContent = scenario.explanation;
 
     // Next button
-    var nextID = getNextID();
+    let nextID = getNextID();
 
     if (nextID != "") {
         document.getElementById("nextButton").href = "scenario-analysis.html?id=" + nextID;

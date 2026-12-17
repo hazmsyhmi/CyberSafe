@@ -1,13 +1,13 @@
-var scenarioID = window.location.search.split("=")[1];
-var currentScenario;
-var scenarioContent = document.getElementById("scenarioContent");
+let scenarioID = window.location.search.split("=")[1];
+let currentScenario;
+let scenarioContent = document.getElementById("scenarioContent");
 
 // Get the selected radio button value
 function getRadioValue(name) {
 
-    var inputs = document.getElementsByName(name);
+    let inputs = document.getElementsByName(name);
 
-    for (var i = 0; i < inputs.length; i++) {
+    for (let i = 0; i < inputs.length; i++) {
         if (inputs[i].checked) {
             return inputs[i].value;
         }
@@ -19,10 +19,10 @@ function getRadioValue(name) {
 // Get all selected clues
 function getSelectedCues() {
 
-    var inputs = document.getElementsByName("cues");
-    var selected = [];
+    let inputs = document.getElementsByName("cues");
+    let selected = [];
 
-    for (var i = 0; i < inputs.length; i++) {
+    for (let i = 0; i < inputs.length; i++) {
         if (inputs[i].checked) {
             selected.push(inputs[i].value);
         }
@@ -58,9 +58,9 @@ function showScenario() {
     document.getElementById("message").textContent = currentScenario.message;
 
     // Saved draft
-    var classification = "";
-    var actionID = "";
-    var selectedCues = [];
+    let classification = "";
+    let actionID = "";
+    let selectedCues = [];
 
     if (appData.drafts[scenarioID]) {
         classification = appData.drafts[scenarioID].classification;
@@ -77,12 +77,12 @@ function showScenario() {
     }
 
     // Clue options
-    var cueHTML = "";
+    let cueHTML = "";
 
-    for (var i = 0; i < currentScenario.cues.length; i++) {
+    for (let i = 0; i < currentScenario.cues.length; i++) {
 
-        var cue = currentScenario.cues[i];
-        var checked = "";
+        let cue = currentScenario.cues[i];
+        let checked = "";
 
         if (selectedCues.indexOf(cue.id) != -1) {
             checked = "checked";
@@ -97,12 +97,12 @@ function showScenario() {
     document.getElementById("cueOptions").innerHTML = cueHTML;
 
     // Action options
-    var actionHTML = "";
+    let actionHTML = "";
 
-    for (var j = 0; j < currentScenario.actions.length; j++) {
+    for (let j = 0; j < currentScenario.actions.length; j++) {
 
-        var action = currentScenario.actions[j];
-        var actionChecked = "";
+        let action = currentScenario.actions[j];
+        let actionChecked = "";
 
         if (actionID == action.id) {
             actionChecked = "checked";
@@ -146,10 +146,10 @@ function submitAnswer() {
         return false;
     }
 
-    var classification = getRadioValue("classification");
-    var actionID = getRadioValue("action");
-    var selectedCues = getSelectedCues();
-    var valid = true;
+    let classification = getRadioValue("classification");
+    let actionID = getRadioValue("action");
+    let selectedCues = getSelectedCues();
+    let valid = true;
 
     document.getElementById("classificationError").innerHTML = "";
     document.getElementById("actionError").innerHTML = "";
@@ -168,7 +168,7 @@ function submitAnswer() {
         return false;
     }
 
-    var score = calculateScore(currentScenario, classification, selectedCues, actionID);
+    let score = calculateScore(currentScenario, classification, selectedCues, actionID);
 
     appData.responses[scenarioID] = {
         scenarioId: scenarioID,
