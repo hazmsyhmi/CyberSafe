@@ -53,9 +53,9 @@ function showScenario() {
     document.getElementById("category").textContent = currentScenario.category;
     document.getElementById("title").textContent = currentScenario.title;
     document.getElementById("context").textContent = currentScenario.context;
-    document.getElementById("sender").textContent = currentScenario.sender;
+    document.getElementById("sender").textContent = currentScenario.senderLabel;
     document.getElementById("subject").textContent = currentScenario.subject;
-    document.getElementById("message").textContent = currentScenario.message;
+    document.getElementById("message").textContent = currentScenario.messageText;
 
     // Saved draft
     let classification = "";

@@ -1,9 +1,9 @@
 
-var scenarios = [];
+let scenarios = [];
 
-var storageKey = "cybersafe_data";
+const storageKey = "cybersafe_data";
 
-var appData = {
+const appData = {
     version: 1,
     drafts: {},
     responses: {}
@@ -33,7 +33,7 @@ function loadScenarios(callback) {
 // Find scenario using ID
 function getScenario(id) {
 
-    for (var i = 0; i < scenarios.length; i++) {
+    for (let i = 0; i < scenarios.length; i++) {
 
         if (scenarios[i].id == id) {
             return scenarios[i];
@@ -46,7 +46,7 @@ function getScenario(id) {
 // Get saved data
 function getAppData() {
 
-    var savedData = localStorage.getItem(storageKey);
+    const savedData = localStorage.getItem(storageKey);
 
     if (savedData != null) {
 
@@ -105,9 +105,9 @@ function getStatus(id) {
 // Calculate score
 function calculateScore(scenario, classification, selectedCues, action) {
 
-    var classificationScore = 0;
-    var cueScore = 0;
-    var actionScore = 0;
+    let classificationScore = 0;
+    let cueScore = 0;
+    let actionScore = 0;
 
     // Classification marks
     if (classification == scenario.correctClass) {
@@ -115,13 +115,13 @@ function calculateScore(scenario, classification, selectedCues, action) {
     }
 
     // Compare selected clues
-    var correctCues = scenario.correctCues;
+    const correctCues = scenario.correctCues;
 
     if (selectedCues.length == correctCues.length) {
 
-        var correct = true;
+        let correct = true;
 
-        for (var i = 0; i < selectedCues.length; i++) {
+        for (let i = 0; i < selectedCues.length; i++) {
 
             if (correctCues.indexOf(selectedCues[i]) == -1) {
                 correct = false;
@@ -134,11 +134,11 @@ function calculateScore(scenario, classification, selectedCues, action) {
     }
 
     // Response action marks
-    if (action == scenario.correctAction) {
+    if (action == scenario.correctActionId) {
         actionScore = 2;
     }
 
-    var total = classificationScore + cueScore + actionScore;
+    const total = classificationScore + cueScore + actionScore;
 
     return {
         classificationScore: classificationScore,
@@ -153,25 +153,25 @@ function getSummary() {
 
     getAppData();
 
-    var completed = 0;
-    var points = 0;
-    var maximum = 120;
+    let completed = 0;
+    let points = 0;
+    let maximum = 120;
 
-    var categories = {
+    let categories = {
         "Account Alerts": {completed: 0, points: 0},
         "Parcel Messages": {completed: 0, points: 0},
         "Job Offers": {completed: 0, points: 0},
         "Campus Notices": {completed: 0, points: 0}
     };
 
-    for (var i = 0; i < scenarios.length; i++) {
+    for (let i = 0; i < scenarios.length; i++) {
 
-        var id = scenarios[i].id;
+        let id = scenarios[i].id;
 
         if (appData.responses[id]) {
 
-            var score = appData.responses[id].score.total;
-            var category = scenarios[i].category;
+            let score = appData.responses[id].score.total;
+            let category = scenarios[i].category;
 
             completed++;
             points += score;
@@ -181,7 +181,7 @@ function getSummary() {
         }
     }
 
-    var percentage = (points / maximum) * 100;
+    const percentage = (points / maximum) * 100;
 
     return {
         completed: completed,

@@ -1,39 +1,39 @@
 
-var searchInput = document.getElementById("searchInput");
-var categoryFilter = document.getElementById("categoryFilter");
-var statusFilter = document.getElementById("statusFilter");
-var sortFilter = document.getElementById("sortFilter");
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+const statusFilter = document.getElementById("statusFilter");
+const sortFilter = document.getElementById("sortFilter");
 
-var scenarioContainer = document.getElementById("scenarioContainer");
+const scenarioContainer = document.getElementById("scenarioContainer");
 
 function displayScenarios() {
 
-    var search = searchInput.value.toLowerCase();
-    var category = categoryFilter.value;
-    var status = statusFilter.value;
-    var sort = sortFilter.value;
+    const search = searchInput.value.toLowerCase();
+    const category = categoryFilter.value;
+    const status = statusFilter.value;
+    const sort = sortFilter.value;
 
-    var filteredScenarios = [];
+    const filteredScenarios = [];
 
     getAppData();
 
     // Filter scenarios
-    for (var i = 0; i < scenarios.length; i++) {
+    for (let i = 0; i < scenarios.length; i++) {
 
-        var scenario = scenarios[i];
+        const scenario = scenarios[i];
 
-        var title = scenario.title.toLowerCase();
-        var message = scenario.message.toLowerCase();
+        const title = scenario.title.toLowerCase();
+        const message = scenario.messageText.toLowerCase();
 
-        var matchesSearch =
+        const matchesSearch =
             title.indexOf(search) != -1 ||
             message.indexOf(search) != -1;
 
-        var matchesCategory =
+        const matchesCategory =
             category == "All" ||
             scenario.category == category;
 
-        var matchesStatus =
+        const matchesStatus =
             status == "All" ||
             getStatus(scenario.id) == status;
 
@@ -72,13 +72,13 @@ function displayScenarios() {
     }
 
     // Display scenario cards
-    for (var j = 0; j < filteredScenarios.length; j++) {
+    for (let j = 0; j < filteredScenarios.length; j++) {
 
-        var item = filteredScenarios[j];
+        const item = filteredScenarios[j];
 
-        var currentStatus = getStatus(item.id);
+        const currentStatus = getStatus(item.id);
 
-        var badge = "";
+        let badge = "";
 
         if (currentStatus == "Submitted") {
             badge = '<span class="badge bg-success">Submitted</span>';
@@ -90,7 +90,7 @@ function displayScenarios() {
             badge = '<span class="badge bg-secondary">Unanswered</span>';
         }
 
-        var buttonText = "Start Scenario";
+        let buttonText = "Start Scenario";
 
         if (currentStatus == "Draft") {
             buttonText = "Continue Scenario";
@@ -99,7 +99,7 @@ function displayScenarios() {
             buttonText = "Review Scenario";
         }
 
-        var card = `
+        const card = `
             <div class="col-md-6 col-lg-4">
 
                 <div class="card scenario-card">

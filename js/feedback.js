@@ -113,7 +113,7 @@ function displayFeedback() {
 
     // Question 3
     document.getElementById("yourAction").textContent = getActionText(scenario, response.actionId);
-    document.getElementById("correctAction").textContent = getActionText(scenario, scenario.correctAction);
+    document.getElementById("correctActionId").textContent = getActionText(scenario, scenario.correctActionId);
     document.getElementById("actionMarks").textContent = score.actionScore;
     showBadge("actionBadge", score.actionScore, 2);
 
