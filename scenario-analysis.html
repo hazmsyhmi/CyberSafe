@@ -18,7 +18,7 @@
 
         <a class="navbar-brand" href="index.html">🛡 CyberSafe</a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -27,8 +27,9 @@
                 <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                 <li class="nav-item"><a class="nav-link" href="scenario-library.html">Scenarios</a></li>
                 <li class="nav-item"><a class="nav-link" href="progress.html">My Progress</a></li>
-                <li class="nav-item"><a class="nav-link" href="about.html">About & Help</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About &amp; Help</a></li>
             </ul>
+        <button id="themeButton" class="btn btn-outline-secondary btn-sm ms-lg-3" type="button">High contrast</button>
         </div>
 
     </div>
@@ -36,22 +37,78 @@
 
 <div class="container">
 
-    <a href="scenario-library.html" class="text-decoration-none">
-        ← Back to Scenario Library
-    </a>
+    <a href="scenario-library.html" class="text-decoration-none">← Back to Scenario Library</a>
 
     <h1 class="section-heading mt-3">Scenario Analysis</h1>
 
-    <p class="section-subtitle">
-        Read the message carefully before answering.
-    </p>
+    <div id="notFound" class="alert alert-danger" style="display:none;">
+        Scenario not found. <a href="scenario-library.html">Return to library</a>
+    </div>
 
-    <div id="scenarioContent">
+    <div id="scenarioContent" style="display:none;">
 
-        <div class="text-center p-5">
-            <p>Loading scenario...</p>
+        <p class="text-muted">This is a fictional training message. Read it, then answer the 3 questions below.</p>
+
+        <!-- The message -->
+        <div class="card border border-2 mb-4">
+            <div class="card-header bg-dark text-white">Read this message</div>
+            <div class="card-body">
+                <span class="badge bg-primary mb-2" id="category"></span>
+                <h2 class="h4" id="title"></h2>
+                <p class="text-muted" id="context"></p>
+                <p class="mb-1"><strong>Sender:</strong> <span id="sender"></span></p>
+                <p><strong>Subject:</strong> <span id="subject"></span></p>
+                <div class="message-box" id="message"></div>
+            </div>
         </div>
 
+        <form id="answerForm">
+
+            <!-- Question 1 -->
+            <div class="card border border-2 border-primary mb-4">
+                <div class="card-header bg-primary text-white">Question 1 of 3</div>
+                <div class="card-body">
+                    <h2 class="h5">Is this message suspicious or routine?</h2>
+                    <p class="text-muted">Choose one answer.</p>
+                    <div class="form-check choice-option ps-5">
+                        <input class="form-check-input" type="radio" name="classification" id="suspicious" value="Suspicious">
+                        <label class="form-check-label" for="suspicious">Suspicious</label>
+                    </div>
+                    <div class="form-check choice-option ps-5">
+                        <input class="form-check-input" type="radio" name="classification" id="routine" value="Routine">
+                        <label class="form-check-label" for="routine">Routine</label>
+                    </div>
+                    <p id="classificationError" class="text-danger mt-2 mb-0" role="alert"></p>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="card border border-2 border-primary mb-4">
+                <div class="card-header bg-primary text-white">Question 2 of 3</div>
+                <div class="card-body">
+                    <h2 class="h5">Which clues do you notice?</h2>
+                    <p class="text-muted">Tick up to four clues. You can also tick none.</p>
+                    <div id="cueOptions"></div>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="card border border-2 border-primary mb-4">
+                <div class="card-header bg-primary text-white">Question 3 of 3</div>
+                <div class="card-body">
+                    <h2 class="h5">What should you do?</h2>
+                    <p class="text-muted">Choose one action.</p>
+                    <div id="actionOptions"></div>
+                    <p id="actionError" class="text-danger mt-2 mb-0" role="alert"></p>
+                </div>
+            </div>
+
+            <p class="text-muted">Marks: Question 1 = 4, Question 2 = 4, Question 3 = 2. Total = 10.</p>
+
+            <a href="scenario-library.html" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Submit Answer</button>
+
+        </form>
     </div>
 
 </div>
