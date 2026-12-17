@@ -1,324 +1,136 @@
+function percentage(points, count) {
+    if (count == 0) return "Not started";
+    return (points / (count * 10) * 100).toFixed(1) + "%";
+}
+
+function choiceText(choices, ids) {
+    let text = [];
+
+    for (let choice of choices) {
+        if (ids.includes(choice.id)) {
+            text.push(choice.text);
+        }
+    }
+    return text.join("; ") || "None";
+}
 
 function displayProgress() {
+    let completed = 0, points = 0;
+    let rows = "", details = "", categoryRows = "";
 
-    getAppData();
+    let categories = {
+        "Account Alerts": { count: 0, points: 0 },
+        "Parcel Messages": { count:     0, points: 0 },
+        "Job Offers": { count: 0, points: 0 },
+        "Campus Notices": { count: 0, points: 0 }
+    };
 
-    var summary = getSummary();
+    try {
+        let saved = localStorage.getItem(storageKey);
+        if (saved != null) appData = JSON.parse(saved);
 
-    // Overall information
-    document.getElementById("completedCount").innerHTML =
-        summary.completed + " / 12";
-
-    document.getElementById("totalPoints").innerHTML =
-        summary.points + " / 120";
-
-    document.getElementById("percentage").innerHTML =
-        summary.percentage.toFixed(1) + "%";
-
-    var completion = (summary.completed / 12) * 100;
-
-    document.getElementById("progressBar").style.width =
-        completion + "%";
-
-    document.getElementById("progressText").innerHTML =
-        summary.completed + " of 12 scenarios completed.";
-
-    // Category performance
-    var categoryHTML = "";
-
-    for (var category in summary.categories) {
-
-        var data = summary.categories[category];
-
-        var categoryPercentage = 0;
-
-        if (data.completed > 0) {
-
-            categoryPercentage =
-                (data.points / (data.completed * 10)) * 100;
+        if (!appData.responses || !appData.drafts) {
+            throw new Error("Invalid data");
         }
 
-        categoryHTML += `
+        for (let s of scenarios) {
+            let r = appData.responses[s.id];
+            let status = getStatus(s.id);
+            let marks = "-", link = "-";
 
-            <tr>
+            if (r && r.status == "Submitted") {
+                let score = calculateScore(s, r.classification,
+                    r.selectedCueIds, r.actionId);
 
-                <td>${category}</td>
+                completed++;
+                points += score.total;
+                categories[s.category].count++;
+                categories[s.category].points += score.total;
 
-                <td>${data.completed} / 3</td>
+                marks = score.total + "/10";
+                link = `<a href="feedback.html?id=${s.id}">Review</a>`;
 
-                <td>${data.points} / ${data.completed * 10}</td>
+                details += `
+                    <h4>${s.title} (${marks})</h4>
+                    <p>Classification: ${r.classification}</p>
+                    <p>Selected cues: ${choiceText(s.cues, r.selectedCueIds)}</p>
+                    <p>Selected action: ${choiceText(s.actions, [r.actionId])}</p>
+                    <p>Correct classification: ${s.correctClass}</p>
+                    <p>Correct cues: ${choiceText(s.cues, s.correctCues)}</p>
+                    <p>Correct action: ${choiceText(s.actions, [s.correctActionId])}</p>
+                    <p>Explanation: ${s.explanation}</p><hr>`;
+            }
 
-                <td>${categoryPercentage.toFixed(1)}%</td>
-
-            </tr>
-
-        `;
-    }
-
-    document.getElementById("categoryTable").innerHTML =
-        categoryHTML;
-
-    // Scenario results
-    var resultsHTML = "";
-
-    var submittedCount = 0;
-
-    for (var i = 0; i < scenarios.length; i++) {
-
-        var scenario = scenarios[i];
-
-        var status = getStatus(scenario.id);
-
-        var points = "-";
-
-        var action = "-";
-
-        var badge = '<span class="badge bg-secondary">Unanswered</span>';
-
-        if (status == "Draft") {
-
-            badge = '<span class="badge bg-warning text-dark">Draft</span>';
-
-            action = `
-                <a href="scenario-analysis.html?id=${scenario.id}"
-                   class="btn btn-sm btn-outline-primary">
-                    Continue
-                </a>
-            `;
+            rows += `<tr>
+                ${scenarios.indexOf(s) % 3 == 0 ?
+                    `<td rowspan="3" class="align-middle">${s.category}</td>` : ""}
+                <td>${s.title}</td>
+                <td class="text-center">${status}</td>
+                <td class="text-center">${marks}</td>
+                <td class="text-center">${link}</td>
+            </tr>`;
         }
-
-        if (status == "Submitted") {
-
-            submittedCount++;
-
-            badge = '<span class="badge bg-success">Submitted</span>';
-
-            points = appData.responses[scenario.id].score.total + " / 10";
-
-            action = `
-                <a href="feedback.html?id=${scenario.id}"
-                   class="btn btn-sm btn-outline-primary">
-                    Review
-                </a>
-            `;
-        }
-
-        resultsHTML += `
-
-            <tr>
-
-                <td>${scenario.title}</td>
-
-                <td>${scenario.category}</td>
-
-                <td>${badge}</td>
-
-                <td>${points}</td>
-
-                <td>${action}</td>
-
-            </tr>
-
-        `;
+    } catch (error) {
+        alert("Unable to read progress. Reload or use Reset Demo.");
+        return;
     }
 
-    document.getElementById("resultsTable").innerHTML =
-        resultsHTML;
+    for (let name in categories) {
+        let c = categories[name];
 
-    if (submittedCount == 0) {
-
-        document.getElementById("emptyProgress").style.display =
-            "block";
+        categoryRows += `<tr>
+            <td>${name}</td>
+            <td>${c.count}/3</td>
+            <td>${c.points}/${c.count * 10}</td>
+            <td>${percentage(c.points, c.count)}</td>
+        </tr>`;
     }
-    else {
 
-        document.getElementById("emptyProgress").style.display =
-            "none";
-    }
-}
+    let message = "Complete attempt.";
 
-// Print report
-function printReport() {
+    if (completed == 0)
+        message = "Not started. Complete a scenario to begin.";
+    else if (completed < 12)
+        message = "Incomplete attempt. Continue learning.";
 
-    getAppData();
+    $("#completedCount").text(completed + "/12");
+    $("#totalPoints").text(points + "/" + completed * 10);
+    $("#percentage").text(percentage(points, completed));
+    $("#progressBar").css("width", completed / 12 * 100 + "%");
+    $("#progressText").text(completed + " of 12 scenarios completed.");
+    $("#categoryTable").html(categoryRows);
+    $("#resultsTable").html(rows);
+    $("#emptyProgress").text(message).show();
 
-    var summary = getSummary();
-
-    var reportHTML = `
-
-        <h3>Overall Results</h3>
-
-        <p>Completed: ${summary.completed} / 12</p>
-
-        <p>Total Points: ${summary.points} / 120</p>
-
-        <p>Percentage: ${summary.percentage.toFixed(1)}%</p>
-
+    $("#printContent").html(`
+        <p>Completed: ${completed}/12</p>
+        <p>Points: ${points}/${completed * 10}</p>
+        <p>Percentage: ${percentage(points, completed)}</p>
+        <p>${message}</p>
         <h3>Category Performance</h3>
-
         <table class="table table-bordered">
-
-            <tr>
-                <th>Category</th>
-                <th>Completed</th>
-                <th>Points</th>
-            </tr>
-
-    `;
-
-    for (var category in summary.categories) {
-
-        var data = summary.categories[category];
-
-        reportHTML += `
-
-            <tr>
-                <td>${category}</td>
-                <td>${data.completed} / 3</td>
-                <td>${data.points} / ${data.completed * 10}</td>
-            </tr>
-
-        `;
-    }
-
-    reportHTML += `
+            <tr><th>Category</th><th>Completed</th>
+            <th>Points</th><th>Percentage</th></tr>
+            ${categoryRows}
         </table>
-
-        <h3>Submitted Scenario Details</h3>
-    `;
-
-    var found = false;
-
-    for (var i = 0; i < scenarios.length; i++) {
-
-        var scenario = scenarios[i];
-
-        var response = appData.responses[scenario.id];
-
-        if (response) {
-
-            found = true;
-
-            var selectedClues = "";
-
-            for (var j = 0; j < scenario.cues.length; j++) {
-
-                if (response.selectedCueIds.indexOf(scenario.cues[j].id) != -1) {
-
-                    selectedClues += "<li>" + scenario.cues[j].text + "</li>";
-                }
-            }
-
-            if (selectedClues == "") {
-                selectedClues = "<li>None</li>";
-            }
-
-            var actionText = "";
-
-            for (var k = 0; k < scenario.actions.length; k++) {
-
-                if (scenario.actions[k].id == response.actionId) {
-                    actionText = scenario.actions[k].text;
-                }
-            }
-
-            reportHTML += `
-
-                <div class="mb-4">
-
-                    <h4>${scenario.title}</h4>
-
-                    <p><strong>Category:</strong> ${scenario.category}</p>
-
-                    <p><strong>Your Classification:</strong>
-                    ${response.classification}</p>
-
-                    <p><strong>Correct Classification:</strong>
-                    ${scenario.correctClass}</p>
-
-                    <p><strong>Your Selected Clues:</strong></p>
-
-                    <ul>${selectedClues}</ul>
-
-                    <p><strong>Your Response Action:</strong>
-                    ${actionText}</p>
-
-                    <p><strong>Classification Marks:</strong>
-                    ${response.score.classificationScore}/4</p>
-
-                    <p><strong>Clue Marks:</strong>
-                    ${response.score.cueScore}/4</p>
-
-                    <p><strong>Action Marks:</strong>
-                    ${response.score.actionScore}/2</p>
-
-                    <p><strong>Total Marks:</strong>
-                    ${response.score.total}/10</p>
-
-                    <p><strong>Explanation:</strong>
-                    ${scenario.explanation}</p>
-
-                    <hr>
-
-                </div>
-
-            `;
-        }
-    }
-
-    if (found == false) {
-
-        reportHTML += "<p>No submitted scenarios yet.</p>";
-    }
-
-    document.getElementById("printDate").innerHTML =
-        "Generated: " + new Date().toLocaleString();
-
-    document.getElementById("printContent").innerHTML =
-        reportHTML;
-
-    document.getElementById("screenProgress").style.display =
-        "none";
-
-    document.getElementById("printReport").style.display =
-        "block";
-
-    window.print();
-
-    document.getElementById("screenProgress").style.display =
-        "block";
-
-    document.getElementById("printReport").style.display =
-        "none";
+        <h3>Submitted Answers</h3>
+        ${details || "<p>No submitted answers yet.</p>"}
+    `);
 }
 
-// Reset demo
 function resetProgress() {
-
-    var answer = confirm(
-        "Are you sure you want to reset all learning progress?"
-    );
-
-    if (answer == true) {
-
-        getAppData();
-
-        appData.drafts = {};
-        appData.responses = {};
-
-        if (saveAppData()) {
-            alert("Learning progress has been reset.");
-            displayProgress();
-        }
+    if (confirm("Reset all drafts and submitted answers?")) {
+        localStorage.removeItem(storageKey);
+        location.reload();
     }
 }
 
-// Button events
-document.getElementById("printButton").onclick = printReport;
+function printReport() {
+    $("#printDate").text("Generated: " + new Date().toLocaleString());
+    window.print();
+}
 
-document.getElementById("resetButton").onclick = resetProgress;
+$("#resetButton").click(resetProgress);
+$("#printButton").click(printReport);
 
-// Load data
-loadScenarios(function() {
-    displayProgress();
-});
+loadScenarios(displayProgress);
