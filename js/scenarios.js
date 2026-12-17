@@ -1,8 +1,8 @@
 let scenarios = [];
 
-const storageKey = "cybersafe_data";
+let storageKey = "cybersafe_data";
 
-const appData = {
+let appData = {
     version: 1,
     drafts: {},
     responses: {}
@@ -45,7 +45,7 @@ function getScenario(id) {
 // Get saved data
 function getAppData() {
 
-    const savedData = localStorage.getItem(storageKey);
+    let savedData = localStorage.getItem(storageKey);
 
     if (savedData != null) {
 
@@ -114,7 +114,7 @@ function calculateScore(scenario, classification, selectedCues, action) {
     }
 
     // Compare selected clues
-    const correctCues = scenario.correctCues;
+    let correctCues = scenario.correctCues;
 
     if (selectedCues.length == correctCues.length) {
 
@@ -137,7 +137,7 @@ function calculateScore(scenario, classification, selectedCues, action) {
         actionScore = 2;
     }
 
-    const total = classificationScore + cueScore + actionScore;
+    let total = classificationScore + cueScore + actionScore;
 
     return {
         classificationScore: classificationScore,
