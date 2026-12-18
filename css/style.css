@@ -292,10 +292,12 @@ body {
     border-color: black;
     color: white;
 }
-#resultsTable .badge {
+#resultsTable .badge,
+.scenario-card .badge {
     width: 100px;
     padding: 6px 0;
     font-size: 12px;
+    text-align: center;
 }
 
 /* GROUP MEMBERS */
@@ -304,8 +306,19 @@ body {
     display: flex;
     flex-direction: column;
     height: 100%;
-    min-height: 350px;
     padding: 22px !important;
+}
+
+.team-card img {
+    width: 150px;
+    max-width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.team-card h5 {
+    text-align: center;
 }
 
 .team-card h2,
@@ -359,10 +372,6 @@ select:focus {
 
     .stat-number {
         font-size: 25px;
-    }
-
-    .team-card {
-        min-height: 320px;
     }
 
     .container {
