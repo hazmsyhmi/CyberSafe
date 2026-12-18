@@ -1,17 +1,23 @@
+
 function percentage(points, count) {
     if (count == 0) return "Not started";
     return (points / (count * 10) * 100).toFixed(1) + "%";
 }
 
 function choiceText(choices, ids) {
-    let text = [];
+    let text = "";
 
-    for (let choice of choices) {
-        if (ids.includes(choice.id)) {
-            text.push(choice.text);
+    for (let i = 0; i < choices.length; i++) {
+        for (let j = 0; j < ids.length; j++) {
+            if (choices[i].id == ids[j]) {
+                if (text != "") text = text + "; ";
+                text = text + choices[i].text;
+            }
         }
     }
-    return text.join("; ") || "None";
+
+    if (text == "") return "None";
+    return text;
 }
 
 function displayProgress() {
@@ -19,10 +25,10 @@ function displayProgress() {
     let rows = "", details = "", categoryRows = "";
 
     let categories = {
-        "Account Alerts": { count: 0, points: 0 },
-        "Parcel Messages": { count:     0, points: 0 },
-        "Job Offers": { count: 0, points: 0 },
-        "Campus Notices": { count: 0, points: 0 }
+        "Account Alerts": {count: 0, points: 0},
+        "Parcel Messages": {count: 0, points: 0},
+        "Job Offers": {count: 0, points: 0},
+        "Campus Notices": {count: 0, points: 0}
     };
 
     try {
@@ -33,7 +39,8 @@ function displayProgress() {
             throw new Error("Invalid data");
         }
 
-        for (let s of scenarios) {
+        for (let i = 0; i < scenarios.length; i++) {
+            let s = scenarios[i];
             let r = appData.responses[s.id];
             let status = getStatus(s.id);
             let marks = "-", link = "-";
@@ -42,33 +49,53 @@ function displayProgress() {
                 let score = calculateScore(s, r.classification,
                     r.selectedCueIds, r.actionId);
 
-                completed++;
-                points += score.total;
-                categories[s.category].count++;
-                categories[s.category].points += score.total;
+                completed = completed + 1;
+                points = points + score.total;
+
+                let c = categories[s.category];
+                c.count = c.count + 1;
+                c.points = c.points + score.total;
 
                 marks = score.total + "/10";
-                link = `<a href="feedback.html?id=${s.id}">Review</a>`;
+                link = "<a class='btn btn-sm btn-outline-secondary' href='feedback.html?id=" + s.id + "'>Review</a>";
 
-                details += `
-                    <h4>${s.title} (${marks})</h4>
-                    <p>Classification: ${r.classification}</p>
-                    <p>Selected cues: ${choiceText(s.cues, r.selectedCueIds)}</p>
-                    <p>Selected action: ${choiceText(s.actions, [r.actionId])}</p>
-                    <p>Correct classification: ${s.correctClass}</p>
-                    <p>Correct cues: ${choiceText(s.cues, s.correctCues)}</p>
-                    <p>Correct action: ${choiceText(s.actions, [s.correctActionId])}</p>
-                    <p>Explanation: ${s.explanation}</p><hr>`;
+                details = details + "<div class='report-answer'>"
+                + "<h4>" + s.title + " (" + marks + ")</h4>"
+                + "<table class='table table-bordered'>"
+                + "<tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Marks</th></tr>"
+
+                + "<tr><td>Classification</td>"
+                + "<td>" + r.classification + "</td>"
+                + "<td>" + s.correctClass + "</td>"
+                + "<td>" + score.classificationScore + "/4</td></tr>"
+
+                + "<tr><td>Clues</td>"
+                + "<td>" + choiceText(s.cues, r.selectedCueIds) + "</td>"
+                + "<td>" + choiceText(s.cues, s.correctCues) + "</td>"
+                + "<td>" + score.cueScore + "/4</td></tr>"
+
+                + "<tr><td>Action</td>"
+                + "<td>" + choiceText(s.actions, [r.actionId]) + "</td>"
+                + "<td>" + choiceText(s.actions, [s.correctActionId]) + "</td>"
+                + "<td>" + score.actionScore + "/2</td></tr>"
+
+                + "</table>"
+                + "<p><b>Explanation:</b> " + s.explanation + "</p></div>";
+
+            } else if (status == "Draft") {
+                link = "<a href='scenario-analysis.html?id=" + s.id + "'>Continue</a>";
             }
 
-            rows += `<tr>
-                ${scenarios.indexOf(s) % 3 == 0 ?
-                    `<td rowspan="3" class="align-middle">${s.category}</td>` : ""}
-                <td>${s.title}</td>
-                <td class="text-center">${status}</td>
-                <td class="text-center">${marks}</td>
-                <td class="text-center">${link}</td>
-            </tr>`;
+            rows = rows + "<tr>";
+
+            if (i % 3 == 0) {
+                rows = rows + "<td rowspan='3' class='align-middle'>" + s.category + "</td>";
+            }
+
+            rows = rows + "<td>" + s.title + "</td>"
+                + "<td class='text-center'>" + status + "</td>"
+                + "<td class='text-center'>" + marks + "</td>"
+                + "<td class='text-center'>" + link + "</td></tr>";
         }
     } catch (error) {
         alert("Unable to read progress. Reload or use Reset Demo.");
@@ -78,44 +105,40 @@ function displayProgress() {
     for (let name in categories) {
         let c = categories[name];
 
-        categoryRows += `<tr>
-            <td>${name}</td>
-            <td>${c.count}/3</td>
-            <td>${c.points}/${c.count * 10}</td>
-            <td>${percentage(c.points, c.count)}</td>
-        </tr>`;
+        categoryRows = categoryRows + "<tr><td>" + name + "</td>"
+            + "<td>" + c.count + "/3</td>"
+            + "<td>" + c.points + "/" + (c.count * 10) + "</td>"
+            + "<td>" + percentage(c.points, c.count) + "</td></tr>";
     }
 
     let message = "Complete attempt.";
-
-    if (completed == 0)
+    if (completed == 0) {
         message = "Not started. Complete a scenario to begin.";
-    else if (completed < 12)
+        details = "<p>No submitted answers yet.</p>";
+    } else if (completed < 12) {
         message = "Incomplete attempt. Continue learning.";
+    }
 
-    $("#completedCount").text(completed + "/12");
-    $("#totalPoints").text(points + "/" + completed * 10);
-    $("#percentage").text(percentage(points, completed));
-    $("#progressBar").css("width", completed / 12 * 100 + "%");
-    $("#progressText").text(completed + " of 12 scenarios completed.");
-    $("#categoryTable").html(categoryRows);
-    $("#resultsTable").html(rows);
-    $("#emptyProgress").text(message).show();
+    document.getElementById("completedCount").innerHTML = completed + "/12";
+    document.getElementById("totalPoints").innerHTML = points + "/" + (completed * 10);
+    document.getElementById("percentage").innerHTML = percentage(points, completed);
+    document.getElementById("progressBar").style.width = (completed / 12 * 100) + "%";
+    document.getElementById("progressText").innerHTML = completed + " of 12 scenarios completed.";
+    document.getElementById("categoryTable").innerHTML = categoryRows;
+    document.getElementById("resultsTable").innerHTML = rows;
+    document.getElementById("emptyProgress").innerHTML = message;
+    document.getElementById("emptyProgress").style.display = "block";
 
-    $("#printContent").html(`
-        <p>Completed: ${completed}/12</p>
-        <p>Points: ${points}/${completed * 10}</p>
-        <p>Percentage: ${percentage(points, completed)}</p>
-        <p>${message}</p>
-        <h3>Category Performance</h3>
-        <table class="table table-bordered">
-            <tr><th>Category</th><th>Completed</th>
-            <th>Points</th><th>Percentage</th></tr>
-            ${categoryRows}
-        </table>
-        <h3>Submitted Answers</h3>
-        ${details || "<p>No submitted answers yet.</p>"}
-    `);
+    document.getElementById("printContent").innerHTML =
+        "<p>Completed: " + completed + "/12</p>"
+        + "<p>Points: " + points + "/" + (completed * 10) + "</p>"
+        + "<p>Percentage: " + percentage(points, completed) + "</p>"
+        + "<p>" + message + "</p>"
+        + "<h3>Category Performance</h3>"
+        + "<table class='table table-bordered'>"
+        + "<tr><th>Category</th><th>Completed</th><th>Points</th><th>Percentage</th></tr>"
+        + categoryRows + "</table>"
+        + "<h3>Submitted Answers</h3>" + details;
 }
 
 function resetProgress() {
@@ -126,11 +149,12 @@ function resetProgress() {
 }
 
 function printReport() {
-    $("#printDate").text("Generated: " + new Date().toLocaleString());
+    document.getElementById("printDate").innerHTML =
+        "Generated: " + new Date().toLocaleString();
     window.print();
 }
 
-$("#resetButton").click(resetProgress);
-$("#printButton").click(printReport);
+document.getElementById("resetButton").onclick = resetProgress;
+document.getElementById("printButton").onclick = printReport;
 
 loadScenarios(displayProgress);
