@@ -50,31 +50,34 @@
     "explanation": "Never log in through a link in a suspension message. Inspect the sender and URL for look-alike tricks, and never confirm a password by email.",
     "sourceUrl": "https://faq.whatsapp.com/479314433984258"
   },
-  {
-    "id": "S003",
-    "category": "Account Alerts",
-    "title": "Scheduled Account Maintenance",
-    "context": "A message displays a scheduled maintenance notice for your bank account.",
-    "senderLabel": "Bank IT Centre",
-    "subject": "Bank Service Maintenance Notification",
-    "messageText": "The service for transaction will be unavailable for 30 minutes starting from 12AM. It will returned back to normal once the maintenance session is done.",
-    "correctClass": "Routine",
-    "cues": [
-      {"id": "A", "text": "Sender is legitimate and verified account"},
-      {"id": "B", "text": "Requests sensitive personal information"},
-      {"id": "C", "text": "The message only contains information about maintenance and no unverified links"},
-      {"id": "D", "text": "Provides an official branch address"}
-    ],
-    "correctCues": ["A", "B"],
-    "actions": [
-      {"id": "A1", "text": "Make any compulsory trusted transaction before 12AM"},
-      {"id": "A2", "text": "Share any verification code or password to sender"},
-      {"id": "A3", "text": "Read and acknowledge about the maintenance and continue use the service once the maintenance session is executed"}
-    ],
-    "correctActionId": "A3",
-    "explanation": "Acknowledge the routine maintenance at midnight. It is frequently implemented to maintain the sustainability and security of bank web",
-    "sourceUrl":"https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/services/in_branch/daily_banking.page"
-  },
+  
+{
+  "id": "S003",
+  "category": "Account Alerts",
+  "title": "Scheduled Bank System Maintenance",
+  "context": "You receive a notification through your bank's official mobile banking application about scheduled system maintenance.",
+  "senderLabel": "Official Bank Application",
+  "subject": "Scheduled System Maintenance",
+  "messageText": "Dear Customer, we would like to inform you that our online banking services will be temporarily unavailable from 12:00 AM to 12:30 AM on Sunday due to scheduled system maintenance.",
+  "correctClass": "Routine",
+  "cues": [
+    {"id": "A", "text": "The notification appears inside the bank's official mobile application."},
+    {"id": "B", "text": "The message requests the customer's password and PIN."},
+    {"id": "C", "text": "The notification provides a clear maintenance schedule and service information."
+    },
+    {"id": "D", "text": "The message contains an unverified link requesting immediate account verification."
+    }
+  ],
+  "correctCues": [],
+  "actions": [
+    {"id": "A", "text": "Click an external link to verify your banking account."},
+    {"id": "B", "text": "Read the notification and resume using banking services after maintenance."},
+    {"id": "C", "text": "Reply with your banking password and PIN."}
+  ],
+  "correctActionId": "B",
+  "explanation": "This is a Routine notification because it is displayed through the bank's official mobile application and provides information about scheduled maintenance. It does not request sensitive information, contain suspicious links or pressure the customer into taking immediate action. The customer can simply wait until maintenance is completed."
+}
+,
   {
     "id": "S004",
     "category": "Parcel Messages",
@@ -273,28 +276,30 @@
     "explanation": "Unexpected scholarship awards that require upfront fees and sensitive information may be fraudulent. Contact the university's official scholarship office.",
     "sourceUrl": "https://inquota.com.my/how-to-spot-real-scholarships-for-malaysian-students-and-avoid-scams/"
   },
-  {
-    "id": "S012",
-    "category": "Campus Notices",
-    "title": "Library Operating Hours",
-    "context": "The university library sends an announcement about its opening hours.",
-    "senderLabel": "University Library",
-    "subject": "Library Operating Hours Update",
-    "messageText": "Dear Students, please be informed that the university library will operate from 8 AM to 8 PM during the examination period. For further information, please refer to the official university website.",
-    "correctClass": "Routine",
-    "cues": [
-      {"id": "A", "text": "Demands an immediate payment"},
-      {"id": "B", "text": "Requests sensitive banking information"},
-      {"id": "C", "text": "Threatens account suspension"},
-      {"id": "D", "text": "Provides a normal university announcement"}
-    ],
-    "correctCues": ["D"],
-    "actions": [
-      {"id": "A1", "text": "Check the official university website"},
-      {"id": "A2", "text": "Send your banking password"},
-      {"id": "A3", "text": "Pay an unexpected processing fee"}
-    ],
-    "correctActionId": "A1",
-    "explanation": "This is a routine university announcement providing normal library operating information without asking for money or sensitive information."
-  }
+  
+{
+  "id": "S012",
+  "category": "Campus Notices",
+  "title": "University Library Examination Hours",
+  "context": "You receive an announcement through the university's official student portal regarding changes to library operating hours during the examination period.",
+  "senderLabel": "University Student Portal",
+  "subject": "Notice: Extended Library Operating Hours",
+  "messageText": "Dear Students, please be informed that the university library will extend its operating hours from 8:00 AM to 10:00 PM throughout the examination period. These extended hours are intended to provide students with additional time and facilities for studying and revision. The updated schedule is also available on the official university website. No registration or payment is required.",
+  "correctClass": "Routine",
+  "cues": [
+  {"id": "A","text": "Requests students to provide their banking password or PIN."},
+  {"id": "B","text": "Threatens to suspend the student's university account."},
+  {"id": "C","text": "Demands an urgent payment to access the library."},
+  {"id": "D","text": "Includes an unverified link requesting personal information."}
+],
+"correctCues": [],
+  "actions": [
+    {"id": "A1", "text": "Verify the announcement through the official university website."},
+    {"id": "A2", "text": "Provide banking credentials to confirm library access."},
+    {"id": "A3", "text": "Pay an unexpected processing fee to activate extended hours."}
+  ],
+  "correctActionId": "A1",
+  "explanation": "This is a Routine university announcement because it provides normal information about extended library operating hours through the official student portal. It does not request payment, sensitive banking information or threaten account suspension. Students can independently verify the announcement through the official university website."
+}
+
 ]
