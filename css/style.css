@@ -1,7 +1,5 @@
 
-/* ==========================================
-   GENERAL SETTINGS
-========================================== */
+/* GENERAL SETTINGS */
 
 body {
     background-color: #f4f7fb;
@@ -18,13 +16,10 @@ body {
     margin: 0;
 }
 
-
-/* ==========================================
-   NAVIGATION BAR
-========================================== */
+/* NAVIGATION BAR */
 
 .navbar {
-    background-color: #ffffff;
+    background-color: white;
     border-bottom: 1px solid #dddddd;
 }
 
@@ -42,10 +37,7 @@ body {
     color: #0d6efd;
 }
 
-
-/* ==========================================
-   HEADINGS
-========================================== */
+/* HEADINGS */
 
 .section-heading {
     color: #173b68;
@@ -54,13 +46,10 @@ body {
 }
 
 .section-subtitle {
-    color: #718096;
+    color: #526174;
 }
 
-
-/* ==========================================
-   HOMEPAGE
-========================================== */
+/* HOMEPAGE */
 
 .hero-section {
     background-color: #173b68;
@@ -74,10 +63,7 @@ body {
     font-weight: bold;
 }
 
-
-/* ==========================================
-   CARDS
-========================================== */
+/* GENERAL CARDS */
 
 .card {
     border: none;
@@ -95,17 +81,51 @@ body {
     color: #173b68;
 }
 
+/* LEARNING CATEGORY CARDS */
 
-/* ==========================================
-   SCENARIO CARDS
-========================================== */
+.learning-card {
+    height: 100%;
+    padding: 25px;
+    text-align: center;
+    border-top: 4px solid #173b68;
+}
+
+.learning-card:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+.learning-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.learning-card h5 {
+    color: #173b68;
+    font-weight: bold;
+}
+
+.learning-card p,
+.learning-card small {
+    color: #526174;
+}
+
+.learning-card small {
+    margin-top: auto;
+}
+
+/* SCENARIO CARDS */
 
 .scenario-card {
     height: 100%;
+}
+
+.scenario-card,
+.team-card {
     transition: 0.2s;
 }
 
-.scenario-card:hover {
+.scenario-card:hover,
+.team-card:hover {
     transform: translateY(-3px);
 }
 
@@ -115,10 +135,7 @@ body {
     font-weight: bold;
 }
 
-
-/* ==========================================
-   MESSAGE DISPLAY
-========================================== */
+/* MESSAGE DISPLAY */
 
 .message-box {
     background-color: #f1f5f9;
@@ -129,10 +146,7 @@ body {
     white-space: pre-line;
 }
 
-
-/* ==========================================
-   QUESTIONS
-========================================== */
+/* QUESTIONS */
 
 .question-card {
     padding: 25px;
@@ -146,18 +160,12 @@ body {
     border-radius: 7px;
 }
 
-.form-check-input {
-    cursor: pointer;
-}
-
+.form-check-input,
 .form-check-label {
     cursor: pointer;
 }
 
-
-/* ==========================================
-   SCORE
-========================================== */
+/* SCORE */
 
 .score-circle {
     width: 140px;
@@ -177,23 +185,17 @@ body {
 }
 
 .score-circle small {
-    color: #718096;
+    color: #526174;
 }
 
-
-/* ==========================================
-   PROGRESS BAR
-========================================== */
+/* PROGRESS BAR */
 
 .progress {
     height: 18px;
     border-radius: 10px;
 }
 
-
-/* ==========================================
-   EMPTY STATE
-========================================== */
+/* EMPTY STATE */
 
 .empty-state {
     text-align: center;
@@ -202,10 +204,7 @@ body {
     border-radius: 12px;
 }
 
-
-/* ==========================================
-   FOOTER
-========================================== */
+/* FOOTER */
 
 .page-footer {
     background-color: #173b68;
@@ -215,19 +214,13 @@ body {
     margin-top: 30px;
 }
 
-
-/* ==========================================
-   BUTTONS
-========================================== */
+/* BUTTONS */
 
 .btn {
     border-radius: 7px;
 }
 
-
-/* ==========================================
-   GROUP MEMBERS - CONSISTENT ALIGNMENT
-========================================== */
+/* GROUP MEMBERS */
 
 .team-card {
     display: flex;
@@ -235,49 +228,32 @@ body {
     height: 100%;
     min-height: 350px;
     padding: 22px !important;
+    background-color: white;
     border: none;
-    border-radius: 15px;
-    background-color: #ffffff;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-    transition: 0.2s ease;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
-.team-card:hover {
-    transform: translateY(-3px);
-}
-
-/* Consistent member information spacing */
-
-.team-card h2 {
-    margin-bottom: 15px;
-}
-
-.team-card h5 {
+.team-card h2,
+.team-card h5,
+.team-card p {
     margin-bottom: 15px;
 }
 
 .team-card p {
     line-height: 1.6;
-    margin-bottom: 15px;
 }
-
-/* Align responsibility labels at the bottom */
 
 .team-card .badge {
     display: block;
     width: 100%;
     margin-top: auto;
     padding: 8px 10px;
-    text-align: center;
     font-size: 14px;
-    font-weight: bold;
     border-radius: 7px;
 }
 
-
-/* ==========================================
-   ACCESSIBILITY
-========================================== */
+/* ACCESSIBILITY */
 
 button:focus,
 a:focus,
@@ -287,10 +263,7 @@ select:focus {
     outline-offset: 3px;
 }
 
-
-/* ==========================================
-   RESPONSIVE DESIGN
-========================================== */
+/* RESPONSIVE DESIGN */
 
 @media screen and (max-width: 768px) {
 
@@ -309,12 +282,28 @@ select:focus {
     .team-card {
         min-height: 320px;
     }
+
+    .container {
+        padding: 20px 15px;
+    }
 }
 
+/* REDUCED MOTION */
 
-/* ==========================================
-   PRINTING
-========================================== */
+@media (prefers-reduced-motion: reduce) {
+
+    .scenario-card,
+    .team-card {
+        transition: none;
+    }
+
+    .scenario-card:hover,
+    .team-card:hover {
+        transform: none;
+    }
+}
+
+/* PRINTING */
 
 @media print {
 
@@ -324,6 +313,11 @@ select:focus {
     button,
     .btn {
         display: none !important;
+    }
+
+    .report-answer {
+        break-inside: avoid;
+        margin-bottom: 20px;
     }
 
     body {
