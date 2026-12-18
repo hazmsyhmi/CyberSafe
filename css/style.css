@@ -1,20 +1,27 @@
 
-/* General settings */
+/* ==========================================
+   GENERAL SETTINGS
+========================================== */
 
 body {
     background-color: #f4f7fb;
-    color: #1a5b6d;
+    color: #26364a;
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
 }
 
 .container {
-    padding-top: 25px;
-    padding-bottom: 25px;
+    width: 100%;
+    max-width: 100%;
+    padding: 25px 30px;
+    margin: 0;
 }
 
-/* Navigation bar */
+
+/* ==========================================
+   NAVIGATION BAR
+========================================== */
 
 .navbar {
     background-color: #ffffff;
@@ -22,23 +29,26 @@ body {
 }
 
 .navbar-brand {
-    color: #2a6149;
+    color: #173b68;
     font-weight: bold;
     font-size: 23px;
 }
 
 .nav-link {
-    color: #2a6149;
+    color: #26364a;
 }
 
 .nav-link:hover {
-    color: #1a5b6d;
+    color: #0d6efd;
 }
 
-/* Headings */
+
+/* ==========================================
+   HEADINGS
+========================================== */
 
 .section-heading {
-    color: #126952;
+    color: #173b68;
     font-weight: bold;
     margin-bottom: 10px;
 }
@@ -47,10 +57,13 @@ body {
     color: #718096;
 }
 
-/* Homepage */
+
+/* ==========================================
+   HOMEPAGE
+========================================== */
 
 .hero-section {
-    background-color: #2a6149;
+    background-color: #173b68;
     color: white;
     padding: 55px 35px;
     border-radius: 15px;
@@ -61,7 +74,10 @@ body {
     font-weight: bold;
 }
 
-/* Cards */
+
+/* ==========================================
+   CARDS
+========================================== */
 
 .card {
     border: none;
@@ -76,10 +92,13 @@ body {
 .stat-number {
     font-size: 30px;
     font-weight: bold;
-    color: #2a6149;
+    color: #173b68;
 }
 
-/* Scenario cards */
+
+/* ==========================================
+   SCENARIO CARDS
+========================================== */
 
 .scenario-card {
     height: 100%;
@@ -92,22 +111,28 @@ body {
 
 .scenario-category {
     font-size: 13px;
-    color: #2a6149;
+    color: #0d6efd;
     font-weight: bold;
 }
 
-/* Message display */
+
+/* ==========================================
+   MESSAGE DISPLAY
+========================================== */
 
 .message-box {
     background-color: #f1f5f9;
-    border-left: 5px solid #2a6149;
+    border-left: 5px solid #0d6efd;
     padding: 20px;
     border-radius: 8px;
     line-height: 1.8;
     white-space: pre-line;
 }
 
-/* Questions */
+
+/* ==========================================
+   QUESTIONS
+========================================== */
 
 .question-card {
     padding: 25px;
@@ -129,48 +154,10 @@ body {
     cursor: pointer;
 }
 
-/* Green boxes (scenario analysis page) */
 
-.green-box {
-    border: 2px solid #2a6149;
-}
-
-.green-header {
-    background-color: #2a6149;
-    color: #ffffff;
-}
-
-.btn-green {
-    background-color: #2a6149;
-    border-color: #2a6149;
-    color: #ffffff;
-}
-
-.btn-green:hover {
-    background-color: #1f4a37;
-    border-color: #1f4a37;
-    color: #ffffff;
-}
-
-.btn-primary {
-    background-color: #323634;
-    border-color: #2a6149;
-    color: #ffffff;
-}
-
-.btn-outline-primary {
-    color: #2a6149;
-    border-color: #2a6149;
-}
-
-.btn-primary:hover,
-.btn-outline-primary:hover {
-    background-color: #2a6149;
-    border-color: #2a6149;
-    color: #ffffff;
-}
-
-/* Score */
+/* ==========================================
+   SCORE
+========================================== */
 
 .score-circle {
     width: 140px;
@@ -193,14 +180,20 @@ body {
     color: #718096;
 }
 
-/* Progress bar */
+
+/* ==========================================
+   PROGRESS BAR
+========================================== */
 
 .progress {
     height: 18px;
     border-radius: 10px;
 }
 
-/* Empty state */
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
 
 .empty-state {
     text-align: center;
@@ -209,23 +202,82 @@ body {
     border-radius: 12px;
 }
 
-/* Footer */
+
+/* ==========================================
+   FOOTER
+========================================== */
 
 .page-footer {
-    background-color: #2a6149;
+    background-color: #173b68;
     color: white;
     text-align: center;
     padding: 22px;
     margin-top: 30px;
 }
 
-/* Buttons */
+
+/* ==========================================
+   BUTTONS
+========================================== */
 
 .btn {
     border-radius: 7px;
 }
 
-/* Accessibility */
+
+/* ==========================================
+   GROUP MEMBERS - CONSISTENT ALIGNMENT
+========================================== */
+
+.team-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 350px;
+    padding: 22px !important;
+    border: none;
+    border-radius: 15px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: 0.2s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Consistent member information spacing */
+
+.team-card h2 {
+    margin-bottom: 15px;
+}
+
+.team-card h5 {
+    margin-bottom: 15px;
+}
+
+.team-card p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Align responsibility labels at the bottom */
+
+.team-card .badge {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    padding: 8px 10px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 7px;
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
 
 button:focus,
 a:focus,
@@ -235,7 +287,10 @@ select:focus {
     outline-offset: 3px;
 }
 
-/* Responsive design */
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
 
 @media screen and (max-width: 768px) {
 
@@ -250,9 +305,16 @@ select:focus {
     .stat-number {
         font-size: 25px;
     }
+
+    .team-card {
+        min-height: 320px;
+    }
 }
 
-/* Printing */
+
+/* ==========================================
+   PRINTING
+========================================== */
 
 @media print {
 
