@@ -20,6 +20,24 @@ function choiceText(choices, ids) {
     return text;
 }
 
+function choiceList(choices, ids) {
+    let text = "";
+
+    for (let i = 0; i < choices.length; i++) {
+        for (let j = 0; j < ids.length; j++) {
+            if (choices[i].id == ids[j]) {
+                text = text + "<li>" + choices[i].text + "</li>";
+            }
+        }
+    }
+
+    if (text == "") {
+        text = "<li>None selected</li>";
+    }
+
+    return "<ul style='margin:0; padding-left:18px;'>" + text + "</ul>";
+}
+
 function displayProgress() {
     let completed = 0, points = 0;
     let rows = "", details = "", categoryRows = "";
@@ -44,11 +62,13 @@ function displayProgress() {
             let r = appData.responses[s.id];
             let badge = "bg-secondary";
             let status = getStatus(s.id);
-                if (status == "Submitted") {
-                    badge = "bg-success";
-                } else if (status == "Draft") {
-                    badge = "bg-warning text-dark";
-                }
+
+            if (status == "Submitted") {
+                badge = "bg-success";
+            } else if (status == "Draft") {
+                badge = "bg-warning text-dark";
+            }
+
             let marks = "-", link = "-";
 
             if (r && r.status == "Submitted") {
@@ -63,46 +83,44 @@ function displayProgress() {
                 c.points = c.points + score.total;
 
                 marks = score.total + "/10";
-                link = "<a class='btn btn-sm btn-outline-secondary action-btn' href='feedback.html?id=" + s.id + "'>Review</a>";
+
+                link = "<a class='btn btn-sm btn-outline-secondary action-btn' href='feedback.html?id="
+                    + s.id + "'>Review</a>";
 
                 details = details + "<div class='report-answer'>"
-                + "<h4>" + s.title + " (" + marks + ")</h4>"
-                + "<table class='table table-bordered'>"
-                + "<tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Marks</th></tr>"
-
-                + "<tr><td>Classification</td>"
-                + "<td>" + r.classification + "</td>"
-                + "<td>" + s.correctClass + "</td>"
-                + "<td>" + score.classificationScore + "/4</td></tr>"
-
-                + "<tr><td>Clues</td>"
-                + "<td>" + choiceText(s.cues, r.selectedCueIds) + "</td>"
-                + "<td>" + choiceText(s.cues, s.correctCues) + "</td>"
-                + "<td>" + score.cueScore + "/4</td></tr>"
-
-                + "<tr><td>Action</td>"
-                + "<td>" + choiceText(s.actions, [r.actionId]) + "</td>"
-                + "<td>" + choiceText(s.actions, [s.correctActionId]) + "</td>"
-                + "<td>" + score.actionScore + "/2</td></tr>"
-
-                + "</table>"
-                + "<p><b>Explanation:</b> " + s.explanation + "</p></div>";
+                    + "<h4>" + s.title + " (" + marks + ")</h4>"
+                    + "<table class='table table-bordered'>"
+                    + "<tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Marks</th></tr>"
+                    + "<tr><td>Classification</td><td>" + r.classification + "</td><td>"
+                    + s.correctClass + "</td><td>" + score.classificationScore + "/4</td></tr>"
+                    + "<tr><td>Clues</td><td>" + choiceList(s.cues, r.selectedCueIds)
+                    + "</td><td>" + choiceList(s.cues, s.correctCues)
+                    + "</td><td>" + score.cueScore + "/4</td></tr>"
+                    + "<tr><td>Action</td><td>" + choiceList(s.actions, [r.actionId])
+                    + "</td><td>" + choiceList(s.actions, [s.correctActionId])
+                    + "</td><td>" + score.actionScore + "/2</td></tr>"
+                    + "</table><p><strong>Explanation:</strong> "
+                    + s.explanation + "</p></div>";
 
             } else if (status == "Draft") {
-                link = "<a class='btn btn-sm btn-warning action-btn' href='scenario-analysis.html?id=" + s.id + "'>Continue</a>";
+                link = "<a class='btn btn-sm btn-warning action-btn' href='scenario-analysis.html?id="
+                    + s.id + "'>Continue</a>";
             }
 
             rows = rows + "<tr>";
 
             if (i % 3 == 0) {
-                rows = rows + "<td rowspan='3' class='align-middle'>" + s.category + "</td>";
+                rows = rows + "<td rowspan='3' class='align-middle'>"
+                    + s.category + "</td>";
             }
 
             rows = rows + "<td>" + s.title + "</td>"
-                + "<td class='text-center'><span class='badge " + badge + "'>" + status + "</span></td>"
+                + "<td class='text-center'><span class='badge " + badge + "'>"
+                + status + "</span></td>"
                 + "<td class='text-center'>" + marks + "</td>"
                 + "<td class='text-center'>" + link + "</td></tr>";
         }
+
     } catch (error) {
         alert("Unable to read progress. Reload or use Reset Demo.");
         return;
@@ -118,6 +136,7 @@ function displayProgress() {
     }
 
     let message = "Complete attempt.";
+
     if (completed == 0) {
         message = "Not started. Complete a scenario to begin.";
         details = "<p>No submitted answers yet.</p>";
@@ -157,6 +176,7 @@ function resetProgress() {
 function printReport() {
     document.getElementById("printDate").innerHTML =
         "Generated: " + new Date().toLocaleString();
+
     window.print();
 }
 
