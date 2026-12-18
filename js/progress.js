@@ -42,7 +42,13 @@ function displayProgress() {
         for (let i = 0; i < scenarios.length; i++) {
             let s = scenarios[i];
             let r = appData.responses[s.id];
+            let badge = "bg-secondary";
             let status = getStatus(s.id);
+                if (status == "Submitted") {
+                    badge = "bg-success";
+                } else if (status == "Draft") {
+                    badge = "bg-warning text-dark";
+                }
             let marks = "-", link = "-";
 
             if (r && r.status == "Submitted") {
@@ -57,7 +63,7 @@ function displayProgress() {
                 c.points = c.points + score.total;
 
                 marks = score.total + "/10";
-                link = "<a class='btn btn-sm btn-outline-secondary' href='feedback.html?id=" + s.id + "'>Review</a>";
+                link = "<a class='btn btn-sm btn-outline-secondary action-btn' href='feedback.html?id=" + s.id + "'>Review</a>";
 
                 details = details + "<div class='report-answer'>"
                 + "<h4>" + s.title + " (" + marks + ")</h4>"
@@ -83,7 +89,7 @@ function displayProgress() {
                 + "<p><b>Explanation:</b> " + s.explanation + "</p></div>";
 
             } else if (status == "Draft") {
-                link = "<a href='scenario-analysis.html?id=" + s.id + "'>Continue</a>";
+                link = "<a class='btn btn-sm btn-warning action-btn' href='scenario-analysis.html?id=" + s.id + "'>Continue</a>";
             }
 
             rows = rows + "<tr>";
@@ -93,7 +99,7 @@ function displayProgress() {
             }
 
             rows = rows + "<td>" + s.title + "</td>"
-                + "<td class='text-center'>" + status + "</td>"
+                + "<td class='text-center'><span class='badge " + badge + "'>" + status + "</span></td>"
                 + "<td class='text-center'>" + marks + "</td>"
                 + "<td class='text-center'>" + link + "</td></tr>";
         }
