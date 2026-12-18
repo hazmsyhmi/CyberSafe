@@ -426,3 +426,133 @@ select:focus {
         border: 1px solid #cccccc;
     }
 }
+
+/* SHIELD & VIGILANCE THEME */
+
+.theme-shield-vigilance {
+    background-color: #FFFFFF;
+    color: #1F2937;
+}
+
+/* Navigation */
+.theme-shield-vigilance .navbar {
+    background-color: #1E3A8A !important;
+}
+
+.theme-shield-vigilance .navbar-brand,
+.theme-shield-vigilance .nav-link {
+    color: white !important;
+}
+
+/* Headings */
+.theme-shield-vigilance .section-heading {
+    color: #1E3A8A;
+}
+
+.theme-shield-vigilance .section-subtitle {
+    color: #64748B;
+}
+
+/* Hero */
+.theme-shield-vigilance .hero-section {
+    background-color: #1E3A8A;
+    color: white;
+}
+
+/* Cards */
+.theme-shield-vigilance .card,
+.theme-shield-vigilance .team-card {
+    background-color: white;
+    border-color: #DCE3EF;
+    box-shadow: 0 3px 8px rgba(30,58,138,0.10);
+}
+
+.theme-shield-vigilance .stat-number {
+    color: #1E3A8A;
+}
+
+/* Scenario and learning cards */
+.theme-shield-vigilance .scenario-category,
+.theme-shield-vigilance .learning-card small {
+    background-color: #E8EEF9;
+    color: #1E3A8A;
+}
+
+/* Messages and questions */
+.theme-shield-vigilance .message-box,
+.theme-shield-vigilance .choice-option {
+    background-color: #F8FAFC;
+    border-color: #D97706;
+    color: #1F2937;
+}
+
+.theme-shield-vigilance .card-header,
+.theme-shield-vigilance .bg-dark {
+    background-color: #1E3A8A !important;
+    color: white !important;
+}
+
+/* Buttons */
+.theme-shield-vigilance .btn-primary,
+.theme-shield-vigilance .btn-success,
+.theme-shield-vigilance .btn-danger,
+.theme-shield-vigilance .btn-dark,
+.theme-shield-vigilance .btn-green {
+    background-color: #D97706 !important;
+    border-color: #D97706 !important;
+    color: white !important;
+}
+
+.theme-shield-vigilance .btn-primary:hover,
+.theme-shield-vigilance .btn-success:hover,
+.theme-shield-vigilance .btn-danger:hover,
+.theme-shield-vigilance .btn-dark:hover,
+.theme-shield-vigilance .btn-green:hover {
+    background-color: #B45309 !important;
+    border-color: #B45309 !important;
+}
+
+/* Theme button */
+.theme-toggle {
+    background-color: transparent !important;
+    color: white !important;
+    border: 1px solid white !important;
+}
+
+.theme-toggle:hover {
+    background-color: white !important;
+    color: #1E3A8A !important;
+}
+
+/* Tables */
+.theme-shield-vigilance .table th {
+    background-color: #E8EEF9;
+    color: #1E3A8A;
+}
+
+/* Progress */
+.theme-shield-vigilance .progress {
+    background-color: #E5E7EB;
+}
+
+.theme-shield-vigilance .progress-bar {
+    background-color: #D97706;
+}
+
+/* Footer */
+.theme-shield-vigilance .page-footer {
+    background-color: #1E3A8A;
+    color: white;
+}
+
+/* Form controls */
+.theme-shield-vigilance .form-check-input:checked {
+    background-color: #1E3A8A;
+    border-color: #1E3A8A;
+}
+
+.theme-shield-vigilance .form-control:focus,
+.theme-shield-vigilance .form-select:focus {
+    border-color: #1E3A8A;
+    box-shadow: 0 0 0 0.2rem rgba(30,58,138,0.15);
+}
