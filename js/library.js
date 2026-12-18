@@ -125,7 +125,7 @@ function displayScenarios() {
                         </p>
 
                         <a href="scenario-analysis.html?id=${item.id}"
-                           class="btn btn-primary mt-auto">
+                           class="btn btn-success mt-auto">
 
                             ${buttonText}
 

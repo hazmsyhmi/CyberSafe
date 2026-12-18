@@ -3,7 +3,7 @@
 
 body {
     background-color: #f4f7fb;
-    color: #26364a;
+    color: #1a5b6d;
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
@@ -22,23 +22,23 @@ body {
 }
 
 .navbar-brand {
-    color: #173b68;
+    color: #2a6149;
     font-weight: bold;
     font-size: 23px;
 }
 
 .nav-link {
-    color: #26364a;
+    color: #2a6149;
 }
 
 .nav-link:hover {
-    color: #0d6efd;
+    color: #1a5b6d;
 }
 
 /* Headings */
 
 .section-heading {
-    color: #173b68;
+    color: #126952;
     font-weight: bold;
     margin-bottom: 10px;
 }
@@ -50,7 +50,7 @@ body {
 /* Homepage */
 
 .hero-section {
-    background-color: #173b68;
+    background-color: #2a6149;
     color: white;
     padding: 55px 35px;
     border-radius: 15px;
@@ -76,7 +76,7 @@ body {
 .stat-number {
     font-size: 30px;
     font-weight: bold;
-    color: #173b68;
+    color: #2a6149;
 }
 
 /* Scenario cards */
@@ -92,7 +92,7 @@ body {
 
 .scenario-category {
     font-size: 13px;
-    color: #0d6efd;
+    color: #2a6149;
     font-weight: bold;
 }
 
@@ -100,7 +100,7 @@ body {
 
 .message-box {
     background-color: #f1f5f9;
-    border-left: 5px solid #0d6efd;
+    border-left: 5px solid #2a6149;
     padding: 20px;
     border-radius: 8px;
     line-height: 1.8;
@@ -171,7 +171,7 @@ body {
 /* Footer */
 
 .page-footer {
-    background-color: #173b68;
+    background-color: #2a6149;
     color: white;
     text-align: center;
     padding: 22px;
